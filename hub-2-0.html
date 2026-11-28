@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: Hub 2.0, redesigning the journey from login to the first dashboards. By Shirley Lau Portera.">
+<meta property="og:title" content="Case study: Hub 2.0">
+<meta property="og:description" content="Case study: Hub 2.0, redesigning the journey from login to the first dashboards. By Shirley Lau Portera.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3D96B'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%232A2E37' font-family='sans-serif'%3E%E5%8A%89%3C/text%3E%3C/svg%3E">
+<title>Case study: Hub 2.0</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/json" id="dc-components">{"Logo": {"html": "<div role=\"img\" aria-label=\"Shirley Lau Portera\" style=\"display: inline-flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif\">\n<div style=\"flex: none; width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{markBg}}; color: {{markText}}; font-weight: 700; font-size: {{glyphSize}}; line-height: 1; letter-spacing: -0.05em; padding-right: 1px\">{{glyph}}<\/div>\n<sc-if value=\"{{showName}}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"color: {{ink}}; font-weight: 700; font-size: 20px; line-height: 1.02; letter-spacing: -0.025em; white-space: nowrap\">Shirley<br>Lau Portera<\/div>\n<\/sc-if>\n<\/div>", "code": "\nclass Component extends DCLogic {\nrenderVals() {\nreturn {\nink: this.props.ink ?? '#2A2E37',\nmarkBg: this.props.markBg ?? '#F3D96B',\nmarkText: this.props.markText ?? '#2A2E37',\nshowName: this.props.showName ?? true,\nglyph: this.props.glyph ?? 'SLP',\nglyphSize: String(this.props.glyph ?? 'SLP').length > 1 && /[A-Za-z]/.test(String(this.props.glyph ?? 'SLP')) ? '17px' : '26px'\n};\n}\n}\n", "props": "{\"ink\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"markBg\":{\"editor\":\"color\",\"default\":\"#F3D96B\",\"section\":\"Logo\"},\"markText\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"showName\":{\"editor\":\"boolean\",\"default\":true,\"section\":\"Logo\"},\"glyph\":{\"editor\":\"text\",\"default\":\"SLP\",\"section\":\"Logo\"},\"$preview\":{\"width\":180,\"height\":44}}", "head": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Noto+Sans+TC:wght@700&amp;display=swap\">"}}</script>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<noscript><p style="font-family: sans-serif; padding: 24px">This portfolio needs JavaScript to display. Shirley Lau Portera, Lead Product Designer. Email: shirley_lau@hotmail.co.uk</p></noscript>
+<template id="dc-src">
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.72}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="--bg: {{bg}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --panel: {{panel}}; --card: {{card}}; --bar: {{bar}}; --accent: {{accent}}; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="index.html" aria-label="Shirley Lau Portera, home" style="display: inline-block; text-decoration: none"><dc-import name="Logo" ink="{{ink}}" mark-bg="{{accent}}" glyph="劉" hint-size="180px,44px"></dc-import></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="text-decoration: none; color: var(--muted)">Home</a>
+<a href="index.html" style="text-decoration: none">Work</a>
+<a href="index.html" style="text-decoration: none; color: var(--muted)">About</a>
+<div style="position: relative">
+<button onClick="{{toggleContact}}" aria-expanded="{{contactExpanded}}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px 0 14px; border: 0; border-radius: 99px; background: var(--accent); color: #2A2E37; font: 600 15px 'Inter', sans-serif; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.5 19c1.2-2.4 3.2-3.5 5.5-3.5s4.3 1.1 5.5 3.5"></path></svg>Contact</button>
+<sc-if value="{{contactOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Contact details" style="position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: 380px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 12px 24px 8px; background: var(--card); color: var(--ink); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); text-align: left; font-weight: 400">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px"><span style="font-size: 14px; color: var(--muted)">Contact</span><button onClick="{{closeContact}}" aria-label="Close contact details" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line)">
+<div style="min-width: 0"><div style="font-size: 13px; color: var(--muted)" aria-live="polite">{{copyLabel}}</div><div style="font-size: 18px; font-weight: 500; overflow-wrap: anywhere">shirley_lau@hotmail.co.uk</div></div>
+<button onClick="{{copyEmail}}" aria-label="Copy email address" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path></svg></button>
+</div>
+<a href="https://www.linkedin.com/in/shirley-lauuuu/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">LinkedIn</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">linkedin.com/in/shirley-lauuuu</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+<a href="Shirley-Lau-Portera-CV.pdf" download="Shirley-Lau-Portera-CV.pdf" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 10px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">CV</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">Shirley-Lau-Portera-CV.pdf</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+</div>
+</sc-if>
+</div>
+</nav>
+</div>
+</header>
+
+<main style="padding: 64px 0 96px; overflow-x: clip">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
+<div style="flex: 5 1 380px; min-width: 0">
+<a href="index.html" style="display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--muted)">Back to work</a>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -0.035em">Hub 2.0</h1>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 22px; line-height: 1.45; color: var(--muted)">Redesigning the journey from login to the first dashboards in the Kaizen Hub, and rebuilding it on design system 2.0.</p>
+</div>
+<div style="flex: 6 1 460px; min-width: 0; margin-right: min(0px, calc((1136px - 100vw) / 2))">
+<figure style="margin: 0">
+<div style="padding: 14px 0 14px 14px; background: #23262E; border-radius: 22px 0 0 22px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2)">
+<div style="aspect-ratio: 2000 / 1290; overflow: hidden; border-radius: 8px 0 0 8px; background: #FFFFFF">
+<img src="assets/40286dd1bf5911d47649262a147260b9.jpg" alt="A close-up of the redesigned Hub home page: product cards for Accuracy Testing, Accuracy On Demand and Completeness Controls, with recently viewed results below, shown on a monitor that continues off the edge of the page" style="display: block; width: 100%; max-width: none; height: auto">
+</div>
+</div>
+</figure>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 40px 0 56px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Company</div><div style="font-weight: 500">Kaizen Reporting</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Role</div><div style="font-weight: 500">Lead Product Designer</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Scope</div><div style="font-weight: 500">User flow, UX, UI, design system 2.0</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Year</div><div style="font-weight: 500">2025</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Platform</div><div style="font-weight: 500">Desktop web</div></div>
+</div>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 72px; padding-top: 32px; border-top: 1px solid var(--line)">
+<h2 style="flex: 4 1 220px; margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">The problem</h2>
+<div style="flex: 8 1 420px; min-width: 0; max-width: 700px">Client feedback and lost sales showed that clients found the user experience of Hub 1.0 poor. A redesign was necessary.</div>
+</section>
+
+<!-- DISCOVERY AND RESEARCH -->
+<section style="padding-top: 32px; margin-top: 56px; border-top: 1px solid var(--line)">
+<div style="max-width: 680px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Discovery and research</h2>
+
+</div>
+
+<div role="group" aria-label="Research topics" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{rtabs}}" as="rt" hint-placeholder-count="3">
+<button onClick="{{rt.pick}}" aria-pressed="{{rt.pressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 10px; border: 2px solid var(--ink); border-radius: 99px; background: {{rt.bg}}; color: {{rt.fg}}; font-weight: 600; font-size: 16px; cursor: pointer"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #2A2E37; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{rt.n}}</span>{{rt.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start" aria-live="polite">
+
+<!-- USABILITY TESTING -->
+<sc-if value="{{r0}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 4 1 300px; min-width: 0; max-width: 400px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Test with real people</h3>
+<div style="margin: 0 0 14px; color: var(--muted)"><span>Design team gathered research through various methods to see what needed improvement through:<br></span><ul><li>Heuristic evaluation</li><li>First click testing</li><li>Team UX analysis&nbsp;</li><li>Direct user feedback</li></ul></div>
+
+</div>
+<div style="flex: 8 1 560px; min-width: 0">
+<figure style="margin: 0">
+<div style="position: relative; aspect-ratio: 16 / 11; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden">
+<img src="{{uslide.src}}" alt="{{uslide.alt}}" style="display: block; width: 100%; height: 100%; object-fit: contain">
+<button onClick="{{uprev}}" aria-label="Previous research image" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0 0 3px; border: 2px solid #2A2E37; border-radius: 50%; background: rgba(255, 255, 255, 0.96); color: #2A2E37; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)">‹</button>
+<button onClick="{{unext}}" aria-label="Next research image" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0 0 3px; border: 2px solid #2A2E37; border-radius: 50%; background: rgba(255, 255, 255, 0.96); color: #2A2E37; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)">›</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px">
+<div style="font-size: 14px; color: var(--muted)">{{uslide.n}} of {{uslide.total}}: <span style="font-weight: 600; color: var(--ink)">{{uslide.name}}</span></div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{udots}}" as="ud" hint-placeholder-count="2">
+<button onClick="{{ud.pick}}" aria-label="{{ud.label}}" aria-pressed="{{ud.pressed}}" style="width: 12px; height: 12px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: {{ud.bg}}; cursor: pointer"></button>
+</sc-for>
+</div>
+</div>
+<figcaption style="margin: 10px 0 0; font-size: 14px; color: var(--muted)">{{uslide.caption}}</figcaption>
+</figure>
+</div>
+</sc-if>
+
+<!-- USER JOURNEY -->
+<sc-if value="{{r1}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 4 1 300px; min-width: 0; max-width: 400px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Map the journey</h3>
+<p style="margin: 0 0 14px; color: var(--muted)">Four journey maps, one for each kind of person who uses the Hub: ops analyst, compliance owner, senior stakeholder and tech lead. Each follows five stages, from goals and actions to thoughts, pain points, emotions, touchpoints and opportunities.</p>
+
+</div>
+<div style="flex: 8 1 560px; min-width: 0">
+<figure style="margin: 0">
+<div style="position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden">
+<img src="{{jslide.src}}" alt="{{jslide.alt}}" style="display: block; width: 100%; height: auto">
+<button onClick="{{jprev}}" aria-label="Previous journey map" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0 0 3px; border: 2px solid #2A2E37; border-radius: 50%; background: rgba(255, 255, 255, 0.96); color: #2A2E37; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)">‹</button>
+<button onClick="{{jnext}}" aria-label="Next journey map" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0 0 3px; border: 2px solid #2A2E37; border-radius: 50%; background: rgba(255, 255, 255, 0.96); color: #2A2E37; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)">›</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px">
+<div style="font-size: 14px; color: var(--muted)">Journey map {{jslide.n}} of {{jslide.total}}: <span style="font-weight: 600; color: var(--ink)">{{jslide.name}}</span></div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{jdots}}" as="jd" hint-placeholder-count="4">
+<button onClick="{{jd.pick}}" aria-label="{{jd.label}}" aria-pressed="{{jd.pressed}}" style="width: 12px; height: 12px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: {{jd.bg}}; cursor: pointer"></button>
+</sc-for>
+</div>
+</div>
+<figcaption style="margin: 10px 0 0; max-width: 820px; font-size: 14px; color: var(--muted)">{{jslide.caption}}</figcaption>
+</figure>
+</div>
+</sc-if>
+
+<!-- MOODBOARD -->
+<sc-if value="{{r2}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 4 1 300px; min-width: 0; max-width: 400px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">The look and feel we aimed for</h3>
+<p style="margin: 0 0 14px; color: var(--muted)">Layout inspiration from various kinds of dashboards that show what is happening right now, and analytical dashboards that give a clear view of performance trends and potential problems.</p>
+
+</div>
+<div style="flex: 8 1 560px; min-width: 0">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<figure style="margin: 0"><div style="aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/2a18254c8464ca33ee87ebb86788a093.jpg" alt="A reports dashboard with a green side menu, headline numbers, donut charts and a login activity area chart" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/a3761bc650a4f483a5a286eb6c7a2c7b.jpg" alt="A finance dashboard with coloured summary cards, a line chart and a transactions list" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/6732ed23146a1e806ec348b47fdb2513.jpg" alt="A dark operations dashboard with response counts, SLA violations, a bar chart and success rates" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/926c153040ae33aa61c4d4de4641fa40.jpg" alt="An analytics reports snapshot with line charts, a bar chart of users per minute and insight cards" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/51e3d8de2f20ebe68773e3cd40b798d2.jpg" alt="A personal finances overview with a bar chart, donut charts and a card summary" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/0ede4a7387c1f4c4c276bacc668f9d03.jpg" alt="An analytics dashboard with a pink headline card, a ring chart and activity charts" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div></figure>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: var(--muted)">Reference images collected from other products and design sites, used for layout inspiration. They are not our work.</p>
+</div>
+</sc-if>
+
+</div>
+</section>
+
+<!-- JOURNEY -->
+<section style="padding-top: 32px; margin-top: 56px; border-top: 1px solid var(--line)">
+<div style="max-width: 680px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">The journey</h2>
+
+</div>
+
+<div role="group" aria-label="Journey steps" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<button onClick="{{st.pick}}" aria-pressed="{{st.pressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 10px; border: 2px solid var(--ink); border-radius: 99px; background: {{st.bg}}; color: {{st.fg}}; font-weight: 600; font-size: 16px; cursor: pointer"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #2A2E37; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{st.n}}</span>{{st.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start" aria-live="polite">
+<div style="flex: 4 1 300px; min-width: 0; max-width: 420px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">{{cur.title}}</h3>
+<p style="margin: 0 0 16px; color: var(--muted)">{{cur.text}}</p>
+
+</div>
+
+<div style="flex: 7 1 520px; min-width: 0">
+
+<!-- login -->
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<div style="display: inline-flex; padding: 4px; margin-bottom: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 99px" role="group" aria-label="Login state">
+<sc-for list="{{loginStates}}" as="ls" hint-placeholder-count="3">
+<button onClick="{{ls.pick}}" aria-pressed="{{ls.pressed}}" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: {{ls.bg}}; color: {{ls.fg}}; font-weight: 600; font-size: 14px; cursor: pointer">{{ls.label}}</button>
+</sc-for>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #050B18"><img src="{{loginImg.src}}" alt="{{loginImg.alt}}" style="display: block; width: 100%; height: auto"></div>
+<p style="margin: 12px 0 0; font-size: 14px; color: var(--muted)">{{loginImg.note}}</p>
+</sc-if>
+
+<!-- home screen -->
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<figure style="margin: 0">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="assets/59822c80a82422b9b6be94f5a14255fc.jpg" alt="The redesigned Hub home page: a welcome, an Executive Overview card, announcements, product cards for Accuracy Testing, Accuracy On Demand and Completeness Controls, recently viewed results and quick links" style="display: block; width: 100%; height: auto"></div>
+</figure>
+</sc-if>
+
+<!-- exec overview screen -->
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<figure style="margin: 0">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="assets/8b33f4e25e0c0e025207faa00b6916f5.jpg" alt="The executive overview dashboard: regulation filters, four headline numbers, key insights, a benchmark comparison across regulations, case management counts and a cross-regulation completeness table" style="display: block; width: 100%; height: auto"></div>
+</figure>
+</sc-if>
+
+<!-- accuracy testing screen -->
+<sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+<figure style="margin: 0">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="assets/21c64a55dfb8610b05fa3b5983582ec5.jpg" alt="The Accuracy Testing dashboard overview: tabs, case management counts, overall metrics, findings resolved since the last test run, top groups of records impacted, top codes and top fields" style="display: block; width: 100%; height: auto"></div>
+</figure>
+</sc-if>
+
+</div>
+</div>
+
+</section>
+
+<!-- BEFORE AND AFTER -->
+<section style="padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="max-width: 680px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Before and after</h2>
+<p style="margin: 0; color: var(--muted)">The Hub home page designed in 2020, then and now, rebuilt on design system 2.0.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 28px; align-items: flex-start">
+<figure style="flex: 1 1 460px; min-width: 0; margin: 0">
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 99px; font-weight: 600; font-size: 14px">Before</div>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="assets/06afb70fb4fdbd5f7d96394a981fd2e6.jpg" alt="The previous Hub home page: a dark navy side menu and four tiles for Help Desk, Identity Access Management, Single Rulebook and Wiki" style="display: block; width: 100%; height: auto"></div>
+
+</figure>
+<figure style="flex: 1 1 460px; min-width: 0; margin: 0">
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 99px; background: var(--accent); color: #2A2E37; font-weight: 600; font-size: 14px">After</div>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="assets/59822c80a82422b9b6be94f5a14255fc.jpg" alt="The redesigned Hub home page on design system 2.0: a welcome, an Executive Overview card, announcements, product cards, recently viewed results and quick links" style="display: block; width: 100%; height: auto"></div>
+
+</figure>
+</div>
+</section>
+
+<!-- DECISIONS -->
+<section style="display: flex; flex-wrap: wrap; gap: 24px 72px; padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="flex: 4 1 220px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Design decisions</h2>
+
+</div>
+<div style="flex: 8 1 480px; min-width: 0; max-width: 760px; border-top: 2px solid var(--ink)">
+<sc-for list="{{decisions}}" as="d" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid var(--line)">
+<h3 style="margin: 0; font-size: 20px"><button onClick="{{d.toggle}}" aria-expanded="{{d.expanded}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: var(--ink); font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 22px; letter-spacing: -0.015em; text-align: left; cursor: pointer">{{d.title}}<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; font-family: 'Inter', sans-serif; font-weight: 500">{{d.sign}}</span></button></h3>
+<sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 0 24px; max-width: 640px; color: var(--muted)">{{d.body}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 72px; padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<h2 style="flex: 4 1 220px; margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Outcome</h2>
+<div style="flex: 8 1 420px; min-width: 0; max-width: 760px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 240px; min-width: 0; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px"><div style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -0.04em">35%</div><div style="margin-top: 8px; font-weight: 600">growth in total usage</div></div>
+<div style="flex: 1 1 240px; min-width: 0; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px"><div style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -0.04em">70%</div><div style="margin-top: 8px; font-weight: 600">customer satisfaction score</div></div>
+</div>
+</div>
+</section>
+
+<nav aria-label="Case studies" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--ink)">
+<a href="user-management.html" style="text-decoration: none; max-width: 360px"><span style="display: block; font-size: 14px; color: var(--muted)">Previous</span><strong style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">User management</strong></a>
+<a href="index.html" style="text-decoration: none; max-width: 360px; text-align: right"><span style="display: block; font-size: 14px; color: var(--muted)">Back to</span><strong style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">All work</strong></a>
+</nav>
+</div>
+</main>
+
+<footer style="padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px">
+<span>© 2026 Shirley Lau Portera</span>
+
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F3D96B","section":"Appearance"},"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+renderVals() {
+  const dark = (this.props.theme ?? 'light') === 'dark';
+  const STEPS = [
+    { label: 'Login', title: 'A calm, branded way in', frame: '0.1_Login', text: 'A dark, quiet screen with a slowly drifting network behind a simple form: email, password with a show and hide toggle, a forgot-password link and one Login button. The fields fade in one after another, and the button shows a spinner while the person signs in.' },
+    { label: 'Home', title: 'A front door that shows what you can use', frame: '2.4_Home_SL_Analyst_User_Default', text: 'A welcome, then the products. Executive Overview and the product cards for Accuracy Testing, Accuracy On Demand and Completeness Controls sit at the top, each with its status: Active, a count of new items, or Inactive with a Subscribe link. Below are recently viewed results by product, quick links to other tools, and announcements from regulators.' },
+    { label: 'Executive overview', title: 'The headline view for senior stakeholders', frame: '2.4_Exec_Overview_Senior_Stakeholder', text: 'Filter by regulation, read four headline numbers, then compare each regulation against a peer group benchmark. Key insights are written out in words, with case management counts and a cross-regulation completeness table below.' },
+    { label: 'Accuracy Testing', title: 'A product dashboard with depth behind it', frame: '2.4_Accuracy_Testing_Dashboard', text: 'Tabs for Overview, Detailed Results, Historic Trends, DQI and Case Management. The overview opens with case counts, three overall metrics, the top incident groups, top codes and top fields, and the findings resolved since the last test run.' },
+  ];
+  const LOGIN = [
+    { label: 'Empty', src: 'assets/ab2130ecb8f288a51a8bfd0be62c0710.jpg', alt: 'Login screen with empty email and password fields on a dark navy background with a faint network animation', note: 'The first state: fields appear one after another, with the network drifting slowly behind.' },
+    { label: 'Filled in', src: 'assets/a8a2732094d609a3afcdd5b13dd9b8b0.jpg', alt: 'Login screen with an email address entered and the password field focused', note: 'The focused field’s label turns blue and the field gets a clear outline.' },
+    { label: 'Signing in', src: 'assets/7d7682a7e0c2f86c90f4603e142e2ec6.jpg', alt: 'Login screen with the Login button replaced by a spinner', note: 'On submit the label swaps for a spinner, so the button confirms the action without a page change.' }
+  ];
+  const DECISIONS = [
+    { title: 'Show what a person can use, and what they could', body: 'The home page lists every product as a card with its status. An inactive product still appears, greyed out with a Subscribe link, so people can see what exists without it getting in the way of what they use.' },
+    { title: 'One page structure on every dashboard', body: 'Each dashboard opens the same way: breadcrumb, page title with a context chip such as regime and date range, then tabs. Once someone has learned one dashboard, the rest are familiar.' },
+    { title: 'Lead with the numbers that matter, then the detail', body: 'Headline numbers come first, then comparison charts and tables. Key insights are written in plain words so a senior reader does not have to interpret the chart to know what changed.' },
+  ];
+  const RTABS = ['Usability testing', 'User journey', 'Moodboard'];
+  const rstage = this.state.rstage || 0;
+  const USLIDES = [
+    { name: 'Heuristic evaluation', src: 'assets/0a3c86d651b9af554da1c4b2510b3e61.jpg', alt: 'A heuristic evaluation of Kaizen Hub against the ten usability heuristics, with a card for each heuristic showing the guidance, what was observed and recommendations', caption: 'Heuristic evaluation of Kaizen Hub, February 2025, against the ten usability heuristics, with what was observed and recommendations for each.' },
+    { name: 'Team UX analysis', src: 'assets/938fe34ef8c4646ae11ebd61f59a80d4.jpg', alt: 'A board of sticky notes from the team UX analysis, grouped by area: login screen, homepage, regulation dashboard, test results, case management, accuracy on demand, and overall and other, each with what worked, what did not and suggestions', caption: 'Team UX analysis. The team added sticky notes for what worked, what did not and suggestions, for each area: login screen, homepage, regulation dashboard, test results, case management, Accuracy on Demand, and overall.' }
+  ];
+  const ui = (((this.state.ui || 0) % USLIDES.length) + USLIDES.length) % USLIDES.length;
+  const JSLIDES = [
+    { name: 'Ops analyst', src: 'assets/5d7283774d27d3e1bee860cd5c260766.jpg', alt: 'User journey map for the ops analyst across five stages: run or receive results, triage failures, investigate root cause, correct and track, close the loop, with goals, actions, thoughts, pain points, emotions, touchpoints and opportunities', caption: 'Ops analyst: find the failures fast, work out why, and close the loop without living in Excel exports. Five stages, from running or receiving results to closing the loop.' },
+    { name: 'Compliance owner', src: 'assets/a47191e1b170ce4f64fff111d677831a.jpg', alt: 'User journey map for the compliance owner across five stages: triggered, assess exposure, cause and scope, direct remediation, evidence and report, with goals, actions, thoughts, pain points, emotions, touchpoints and opportunities', caption: 'Compliance owner: see at a glance that reporting is under control, with evidence ready before the regulator asks. Five stages, from being triggered to evidence and report.' },
+    { name: 'Senior stakeholder (inferred)', src: 'assets/c5412eec3ace5a75556928d3963bb807.jpg', alt: 'User journey map for the senior stakeholder across five stages: recognise need, sponsor and oversee, review health, respond and decide, review and expand, with goals, actions, thoughts, pain points, emotions, touchpoints and opportunities', caption: 'Senior stakeholder: show me we are in control, and that this is worth it. Inferred, as discovery had not started. Five stages, from recognising the need to review and expand.' },
+    { name: 'Tech lead (inferred)', src: 'assets/deddec7ce6163b7e295016d4bb88c27d.jpg', alt: 'User journey map for the tech lead across five stages: scope, map and connect, test and validate, deploy, monitor and maintain, with goals, actions, thoughts, pain points, emotions, touchpoints and opportunities', caption: 'Tech lead: get the data flowing reliably, then make sure it stays that way. Inferred, as discovery had not started. Five stages, from scoping to monitoring and maintaining.' }
+  ];
+  const ji = (((this.state.ji || 0) % JSLIDES.length) + JSLIDES.length) % JSLIDES.length;
+  const step = this.state.step || 0;
+  const ls = this.state.ls || 0;
+  const open = this.state.open === undefined ? 0 : this.state.open;
+  return {
+    contactOpen: !!this.state.contactOpen,
+    contactExpanded: this.state.contactOpen ? 'true' : 'false',
+    toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen, copied: false, copyFailed: false }),
+    closeContact: () => this.setState({ contactOpen: false, copied: false, copyFailed: false }),
+    copyLabel: this.state.copied ? 'Email copied' : (this.state.copyFailed ? 'Email (copying is not available here, select the address)' : 'Email'),
+    copyEmail: () => {
+      const ok = () => this.setState({ copied: true, copyFailed: false });
+      const fail = () => this.setState({ copyFailed: true, copied: false });
+      try { navigator.clipboard.writeText('shirley_lau@hotmail.co.uk').then(ok, fail); } catch (e) { fail(); }
+    },
+    bg: dark ? '#15171C' : '#F6F6F5',
+    ink: dark ? '#E8E9EB' : '#2A2E37',
+    muted: dark ? '#A2A8B3' : '#5C6370',
+    line: dark ? '#2D3139' : '#E1E2E4',
+    panel: dark ? '#1C1F26' : '#EDEDEC',
+    card: dark ? '#21252D' : '#FFFFFF',
+    bar: dark ? '#3D4350' : '#D2D4D8',
+    accent: this.props.accent ?? '#F3D96B',
+
+    jslide: Object.assign({ n: String(ji + 1), total: String(JSLIDES.length) }, JSLIDES[ji]),
+    jprev: () => this.setState({ ji: (ji + JSLIDES.length - 1) % JSLIDES.length }),
+    jnext: () => this.setState({ ji: (ji + 1) % JSLIDES.length }),
+    jdots: JSLIDES.map((j, i) => ({
+      label: 'Show journey map ' + (i + 1) + ': ' + j.name,
+      pressed: i === ji ? 'true' : 'false',
+      bg: i === ji ? 'var(--ink)' : 'transparent',
+      pick: () => this.setState({ ji: i })
+    })),
+    uslide: Object.assign({ n: String(ui + 1), total: String(USLIDES.length) }, USLIDES[ui]),
+    uprev: () => this.setState({ ui: (ui + USLIDES.length - 1) % USLIDES.length }),
+    unext: () => this.setState({ ui: (ui + 1) % USLIDES.length }),
+    udots: USLIDES.map((u, i) => ({
+      label: 'Show ' + u.name.toLowerCase(),
+      pressed: i === ui ? 'true' : 'false',
+      bg: i === ui ? 'var(--ink)' : 'transparent',
+      pick: () => this.setState({ ui: i })
+    })),
+    rtabs: RTABS.map((label, i) => ({
+      label: label,
+      n: String(i + 1),
+      pressed: i === rstage ? 'true' : 'false',
+      bg: i === rstage ? 'var(--ink)' : 'transparent',
+      fg: i === rstage ? 'var(--bg)' : 'var(--ink)',
+      pick: () => this.setState({ rstage: i })
+    })),
+    r0: rstage === 0, r1: rstage === 1, r2: rstage === 2,
+
+    steps: STEPS.map((s, i) => ({
+      label: s.label, n: String(i + 1),
+      pressed: i === step ? 'true' : 'false',
+      bg: i === step ? 'var(--ink)' : 'transparent',
+      fg: i === step ? 'var(--bg)' : 'var(--ink)',
+      pick: () => this.setState({ step: i })
+    })),
+    cur: STEPS[step],
+    s1: step === 0, s2: step === 1, s3: step === 2, s4: step === 3,
+
+    loginStates: LOGIN.map((l, i) => ({
+      label: l.label,
+      pressed: i === ls ? 'true' : 'false',
+      bg: i === ls ? 'var(--ink)' : 'transparent',
+      fg: i === ls ? 'var(--bg)' : 'var(--ink)',
+      pick: () => this.setState({ ls: i })
+    })),
+    loginImg: LOGIN[ls],
+
+    decisions: DECISIONS.map((d, i) => ({
+      title: d.title, body: d.body,
+      open: open === i,
+      expanded: open === i ? 'true' : 'false',
+      sign: open === i ? '−' : '+',
+      toggle: () => this.setState({ open: open === i ? -1 : i })
+    }))
+  };
+}
+}
+</script>
+</body>
+</html>

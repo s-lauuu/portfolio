@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: Completeness Controls, a reporting-control tool for regulatory reporting. By Shirley Lau Portera.">
+<meta property="og:title" content="Case study: Completeness Controls">
+<meta property="og:description" content="Case study: Completeness Controls, a reporting-control tool for regulatory reporting. By Shirley Lau Portera.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3D96B'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%232A2E37' font-family='sans-serif'%3E%E5%8A%89%3C/text%3E%3C/svg%3E">
+<title>Case study: Completeness Controls</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/json" id="dc-components">{"Logo": {"html": "<div role=\"img\" aria-label=\"Shirley Lau Portera\" style=\"display: inline-flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif\">\n<div style=\"flex: none; width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{markBg}}; color: {{markText}}; font-weight: 700; font-size: {{glyphSize}}; line-height: 1; letter-spacing: -0.05em; padding-right: 1px\">{{glyph}}<\/div>\n<sc-if value=\"{{showName}}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"color: {{ink}}; font-weight: 700; font-size: 20px; line-height: 1.02; letter-spacing: -0.025em; white-space: nowrap\">Shirley<br>Lau Portera<\/div>\n<\/sc-if>\n<\/div>", "code": "\nclass Component extends DCLogic {\nrenderVals() {\nreturn {\nink: this.props.ink ?? '#2A2E37',\nmarkBg: this.props.markBg ?? '#F3D96B',\nmarkText: this.props.markText ?? '#2A2E37',\nshowName: this.props.showName ?? true,\nglyph: this.props.glyph ?? 'SLP',\nglyphSize: String(this.props.glyph ?? 'SLP').length > 1 && /[A-Za-z]/.test(String(this.props.glyph ?? 'SLP')) ? '17px' : '26px'\n};\n}\n}\n", "props": "{\"ink\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"markBg\":{\"editor\":\"color\",\"default\":\"#F3D96B\",\"section\":\"Logo\"},\"markText\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"showName\":{\"editor\":\"boolean\",\"default\":true,\"section\":\"Logo\"},\"glyph\":{\"editor\":\"text\",\"default\":\"SLP\",\"section\":\"Logo\"},\"$preview\":{\"width\":180,\"height\":44}}", "head": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Noto+Sans+TC:wght@700&amp;display=swap\">"}}</script>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<noscript><p style="font-family: sans-serif; padding: 24px">This portfolio needs JavaScript to display. Shirley Lau Portera, Lead Product Designer. Email: shirley_lau@hotmail.co.uk</p></noscript>
+<template id="dc-src">
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.72}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="--bg: {{bg}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --panel: {{panel}}; --card: {{card}}; --bar: {{bar}}; --accent: {{accent}}; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="index.html" aria-label="Shirley Lau Portera, home" style="display: inline-block; text-decoration: none"><dc-import name="Logo" ink="{{ink}}" mark-bg="{{accent}}" glyph="劉" hint-size="180px,44px"></dc-import></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="text-decoration: none; color: var(--muted)">Home</a>
+<a href="index.html" style="text-decoration: none">Work</a>
+<a href="index.html" style="text-decoration: none; color: var(--muted)">About</a>
+<div style="position: relative">
+<button onClick="{{toggleContact}}" aria-expanded="{{contactExpanded}}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px 0 14px; border: 0; border-radius: 99px; background: var(--accent); color: #2A2E37; font: 600 15px 'Inter', sans-serif; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.5 19c1.2-2.4 3.2-3.5 5.5-3.5s4.3 1.1 5.5 3.5"></path></svg>Contact</button>
+<sc-if value="{{contactOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Contact details" style="position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: 380px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 12px 24px 8px; background: var(--card); color: var(--ink); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); text-align: left; font-weight: 400">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px"><span style="font-size: 14px; color: var(--muted)">Contact</span><button onClick="{{closeContact}}" aria-label="Close contact details" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line)">
+<div style="min-width: 0"><div style="font-size: 13px; color: var(--muted)" aria-live="polite">{{copyLabel}}</div><div style="font-size: 18px; font-weight: 500; overflow-wrap: anywhere">shirley_lau@hotmail.co.uk</div></div>
+<button onClick="{{copyEmail}}" aria-label="Copy email address" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path></svg></button>
+</div>
+<a href="https://www.linkedin.com/in/shirley-lauuuu/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">LinkedIn</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">linkedin.com/in/shirley-lauuuu</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+<a href="Shirley-Lau-Portera-CV.pdf" download="Shirley-Lau-Portera-CV.pdf" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 10px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">CV</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">Shirley-Lau-Portera-CV.pdf</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+</div>
+</sc-if>
+</div>
+</nav>
+</div>
+</header>
+
+<main style="padding: 64px 0 96px; overflow-x: clip">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; position: relative">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
+<div style="flex: 5 1 380px; min-width: 0">
+<a href="index.html" style="display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--muted)">Back to work</a>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -0.035em">Completeness Controls</h1>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 22px; line-height: 1.45; color: var(--muted)">A reporting-control tool that shows banks which records in their source data match what was submitted to regulators, and explains every outcome in plain language.</p>
+</div>
+<div style="flex: 6 1 460px; min-width: 0; margin-right: min(0px, calc((1136px - 100vw) / 2 - 80px))">
+<figure style="margin: 0">
+<div style="padding: 14px 0 14px 14px; background: #23262E; border-radius: 22px 0 0 22px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2)">
+<div style="aspect-ratio: 16 / 8.5; overflow: hidden; border-radius: 8px 0 0 8px; background: #FFFFFF">
+<img src="assets/ce84812019b495c9f7c0c974f8976ab6.jpg" alt="A close-up of the Completeness Controls client view: filters and a flow diagram of compared records into five outcomes, shown on a monitor that continues off the edge of the page" style="display: block; width: 130%; max-width: none; height: auto; margin-left: -22%; object-fit: cover; object-position: 50% 100%">
+</div>
+</div>
+</figure>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 40px 0 56px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Company</div><div style="font-weight: 500">Kaizen Reporting</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Role</div><div style="font-weight: 500">Lead Product Designer</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Scope</div><div style="font-weight: 500">UX strategy, UI design, prototyping</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Year</div><div style="font-weight: 500">2026</div></div>
+<div style="flex: 1 1 180px"></div>
+</div>
+
+<!-- MONITOR PREVIEW -->
+
+
+<!-- OVERVIEW + PROBLEM -->
+<section style="display: flex; flex-wrap: wrap; gap: 16px 72px; padding-top: 32px; border-top: 1px solid var(--line)">
+<h2 style="flex: 4 1 220px; margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Overview</h2>
+<div style="flex: 8 1 420px; min-width: 0; max-width: 700px">
+<p style="margin: 0">Completeness Controls compares a client’s source records with their submitted regulatory reports and puts every record in one outcome: matched, unmatched, under-reported, over-reported or unable to determine. Kaizen’s analysts use it to run reconciliations, and bank reporting teams use it to find the cause of a break and decide what to do.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 72px; padding-top: 32px; margin-top: 56px; border-top: 1px solid var(--line)">
+<h2 style="flex: 4 1 220px; margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">The problem</h2>
+<div style="flex: 8 1 420px; min-width: 0; max-width: 700px">Banks need independent proof that everything they were required to report was reported correctly. Completeness Controls works out what a client was expected to report from its full source-system data, assessing it against governed exclusions and the applicable eligibility rules. Every requirement, mapping, decision and result is traceable to its governed source and version.</div>
+</section>
+
+<!-- DISCOVERY AND RESEARCH -->
+<section style="padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="max-width: 680px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Discovery and research</h2>
+
+</div>
+
+<div role="group" aria-label="Research topics" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{rtabs}}" as="rt" hint-placeholder-count="3">
+<button onClick="{{rt.pick}}" aria-pressed="{{rt.pressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 10px; border: 2px solid var(--ink); border-radius: 99px; background: {{rt.bg}}; color: {{rt.fg}}; font-weight: 600; font-size: 16px; cursor: pointer"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #2A2E37; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{rt.n}}</span>{{rt.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start" aria-live="polite">
+
+<!-- COMPETITOR ANALYSIS -->
+<sc-if value="{{r1}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 4 1 300px; min-width: 0; max-width: 420px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">See how others handle completeness</h3>
+<p style="margin: 0 0 14px; color: var(--muted)">Through user research and client feedback, we listed the features the completeness tool needed, then analysed our competitors to see which of them delivered each one. The gaps we found became our priorities.</p>
+
+</div>
+<div style="flex: 7 1 520px; min-width: 0; overflow-x: auto">
+<div style="min-width: 640px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); font-size: 15px">
+<div style="display: grid; grid-template-columns: 2.2fr 1.2fr 1fr 1fr 1fr; background: var(--panel); font-weight: 600; font-size: 14px">
+<div style="padding: 14px 16px">What it needs to do</div>
+<div style="padding: 14px 16px; background: var(--accent); color: #2A2E37">Completeness Controls</div>
+<div style="padding: 14px 16px">Competitor A</div>
+<div style="padding: 14px 16px">Competitor B</div>
+<div style="padding: 14px 16px">Competitor C</div>
+</div>
+<div style="display: grid; grid-template-columns: 2.2fr 1.2fr 1fr 1fr 1fr; border-top: 1px solid var(--line)"><div style="padding: 12px 16px">Puts every record in one outcome</div><div style="padding: 12px 16px; font-weight: 600">Yes</div><div style="padding: 12px 16px">Partial</div><div style="padding: 12px 16px">Partial</div><div style="padding: 12px 16px">Partial</div></div>
+<div style="display: grid; grid-template-columns: 2.2fr 1.2fr 1fr 1fr 1fr; border-top: 1px solid var(--line)"><div style="padding: 12px 16px">Explains each outcome in plain language</div><div style="padding: 12px 16px; font-weight: 600">Yes</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div><div style="padding: 12px 16px">Partial</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div></div>
+<div style="display: grid; grid-template-columns: 2.2fr 1.2fr 1fr 1fr 1fr; border-top: 1px solid var(--line)"><div style="padding: 12px 16px">Drills from an outcome to the rule behind it</div><div style="padding: 12px 16px; font-weight: 600">Yes</div><div style="padding: 12px 16px">Partial</div><div style="padding: 12px 16px">Partial</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div></div>
+<div style="display: grid; grid-template-columns: 2.2fr 1.2fr 1fr 1fr 1fr; border-top: 1px solid var(--line)"><div style="padding: 12px 16px">Suppress or exclude with a second approver</div><div style="padding: 12px 16px; font-weight: 600">Yes</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div></div>
+<div style="display: grid; grid-template-columns: 2.2fr 1.2fr 1fr 1fr 1fr; border-top: 1px solid var(--line)"><div style="padding: 12px 16px">Keeps a full audit trail</div><div style="padding: 12px 16px; font-weight: 600">Yes</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div><div style="padding: 12px 16px; font-weight: 600">Yes</div><div style="padding: 12px 16px; color: var(--muted)">Not found</div></div>
+</div>
+
+</div>
+</sc-if>
+
+<!-- WIREFRAMES -->
+<sc-if value="{{r2}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 4 1 300px; min-width: 0; max-width: 420px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Wireframes</h3>
+
+
+</div>
+<div style="flex: 7 1 520px; min-width: 0">
+<figure style="margin: 0">
+<div style="position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden">
+<img src="{{wslide.src}}" alt="{{wslide.alt}}" style="display: block; width: 100%; height: auto">
+<button onClick="{{wprev}}" aria-label="Previous wireframe" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0 0 3px; border: 2px solid #2A2E37; border-radius: 50%; background: rgba(255, 255, 255, 0.96); color: #2A2E37; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)">‹</button>
+<button onClick="{{wnext}}" aria-label="Next wireframe" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0 0 3px; border: 2px solid #2A2E37; border-radius: 50%; background: rgba(255, 255, 255, 0.96); color: #2A2E37; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)">›</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px">
+<div style="font-size: 14px; color: var(--muted)">Wireframe {{wslide.n}} of {{wslide.total}}</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{wdots}}" as="wd" hint-placeholder-count="3">
+<button onClick="{{wd.pick}}" aria-label="{{wd.label}}" aria-pressed="{{wd.pressed}}" style="width: 12px; height: 12px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: {{wd.bg}}; cursor: pointer"></button>
+</sc-for>
+</div>
+</div>
+
+</figure>
+</div>
+</sc-if>
+
+</div>
+</section>
+
+<!-- TWO VIEWS -->
+<section style="padding-top: 32px; margin-top: 56px; border-top: 1px solid var(--line)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; margin-bottom: 28px">
+<div style="max-width: 640px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">One source of truth, two views</h2>
+<p style="margin: 0; color: var(--muted); width: 784px">Switch between the client’s view and Kaizen’s internal workspace, then step through the screens. Sample data throughout.</p>
+</div>
+<div role="group" aria-label="Choose a view" style="display: inline-flex; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 99px">
+<button onClick="{{showClient}}" aria-pressed="{{clientPressed}}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: {{clientBg}}; color: {{clientFg}}; font-weight: 600; font-size: 15px; cursor: pointer">Client view</button>
+<button onClick="{{showInternal}}" aria-pressed="{{internalPressed}}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: {{internalBg}}; color: {{internalFg}}; font-weight: 600; font-size: 15px; cursor: pointer">Internal workspace</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 280px; max-width: 360px; min-width: 0">
+
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{screens}}" as="s" hint-placeholder-count="5">
+<li><button onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="width: 100%; text-align: left; padding: 14px 16px; border: 1px solid {{s.border}}; border-radius: 12px; background: {{s.bg}}; color: var(--ink); cursor: pointer; box-shadow: {{s.stripe}}"><span style="display: block; font-weight: 600; font-size: 16px">{{s.title}}</span><span style="display: block; margin-top: 2px; font-size: 14px; color: var(--muted)">{{s.sub}}</span></button></li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 3 1 560px; min-width: 0">
+<div style="background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="{{cur.src}}" alt="{{cur.alt}}" style="display: block; width: 100%; height: auto"></div>
+<p style="margin: 16px 0 0; max-width: 760px; font-size: 16px; color: var(--muted)">{{cur.caption}}</p>
+</div>
+</div>
+</section>
+
+<!-- DECISIONS -->
+<section style="display: flex; flex-wrap: wrap; gap: 24px 72px; padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="flex: 4 1 220px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Design decisions</h2>
+<p style="margin: 12px 0 0; color: var(--muted); max-width: 260px">Three choices that shaped how the tool behaves. Select one to read it.</p>
+</div>
+<div style="flex: 8 1 480px; min-width: 0; max-width: 760px; border-top: 2px solid var(--ink)">
+<sc-for list="{{decisions}}" as="d" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid var(--line)">
+<h3 style="margin: 0; font-size: 20px"><button onClick="{{d.toggle}}" aria-expanded="{{d.expanded}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: var(--ink); font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 22px; letter-spacing: -0.015em; text-align: left; cursor: pointer">{{d.title}}<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; font-family: 'Inter', sans-serif; font-weight: 500">{{d.sign}}</span></button></h3>
+<sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 0 24px; max-width: 640px; color: var(--muted)">{{d.body}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- OUTCOME -->
+<section style="display: flex; flex-wrap: wrap; gap: 16px 72px; padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<h2 style="flex: 4 1 220px; margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Outcome</h2>
+<div style="flex: 8 1 420px; min-width: 0; max-width: 760px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 240px; min-width: 0; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px"><div style="font-weight: 600; font-size: 18px; margin-bottom: 12px">Client feedback</div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted)"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--ink)"></span>Awaiting</span></div>
+<div style="flex: 1 1 240px; min-width: 0; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px"><div style="font-weight: 600; font-size: 18px; margin-bottom: 12px">Analytics</div><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted)"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--ink)"></span>Awaiting</span></div>
+</div>
+</div>
+</section>
+
+
+<nav aria-label="Case studies" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--ink)">
+<a href="index.html" style="text-decoration: none; max-width: 360px"><span style="display: block; font-size: 14px; color: var(--muted)">Back to</span><strong style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">All work</strong></a>
+</nav>
+</div>
+</main>
+
+<footer style="padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px">
+<span>© 2026 Shirley Lau Portera</span>
+
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F3D96B","section":"Appearance"},"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+  const dark = (this.props.theme ?? 'light') === 'dark';
+  const SCREENS = {
+    client: {
+      line: 'Bank reporting teams use this to understand outcomes and act on them.',
+      items: [
+        { title: 'Overview', sub: 'Every record ends in one outcome', src: 'assets/ce84812019b495c9f7c0c974f8976ab6.jpg', alt: 'Client overview: filters, a flow diagram of 161,759 compared records into five outcomes, a match-rate trend and an outcome mix by report', caption: 'Records compared, fully matched, needing attention and unable to determine sit in the header. The flow diagram shows every compared record ending in exactly one outcome, and the ribbon thickness is that outcome’s share. Select a ribbon to drill in.' },
+        { title: 'Outcome explorer', sub: 'From an outcome to the rule behind it', src: 'assets/d29c2522331a8525538df7b29aff38cf.jpg', alt: 'Outcome explorer with an under-reported outcome open and the determination chain for rule ELG-114 on the right', caption: 'Pick an outcome, open the sub-metric where the records sit, then choose the rule that produced it. The determination chain lists each step evaluated, marks the flagged step (here a lapsed LEI) and ends with the terminal outcome.' },
+        { title: 'Record detail', sub: 'Determination in plain language', src: 'assets/71d7d61af3170f11bfa9b13dda229dea.jpg', alt: 'Decision table with a record open, showing numbered determination steps explained in plain language', caption: 'Open any record to read its determination step by step in plain language, with the rule version and source behind each step. Tabs for lineage, eligibility and cases sit alongside, and the actions are at the foot: create a case, or suppress or exclude.' },
+        { title: 'Suppress or exclude', sub: 'Accountable, reviewed actions', src: 'assets/6b46d6e8eb0f207a95e46640593fb5ac.jpg', alt: 'Suppress or exclude panel with suppression levels, timing, reason and a live preview of the effect on outcome counts', caption: 'Every suppression is recorded with its level, conditions, duration and reason, and needs a second approver. The right-hand panel shows the effect on every outcome count before anything is sent for approval.' },
+        { title: 'Implementation tracker', sub: 'Who owns the next step', src: 'assets/4ddfe2f7d66618c1d435b544a393d211.jpg', alt: 'Implementation tracker showing phases, steps, owners and blocked items', caption: 'Shows which implementation steps belong to Kaizen and which need the client, what is blocked and why, and what is waiting on the reader. Both sides read the same record.' }
+      ]
+    },
+    internal: {
+      line: 'Kaizen data analysts use this to bring in files, map fields and keep reconciliations running.',
+      items: [
+        { title: 'Overview', sub: 'Every reconciliation at a glance', src: 'assets/ecbcd517c425e4afa45f8f57f4df1f9b.jpg', alt: 'Internal overview with a table of reconciliation statuses by client, regime and data analyst, and a decision table of records', caption: 'Analysts see every reconciliation by status, client, regime and owner, with a decision table of records to review underneath. Filters narrow both at once.' },
+        { title: 'Source mapping', sub: 'Which files feed which reconciliations', src: 'assets/29a124725904211618021fb4f9224fa1.jpg', alt: 'Source mapping map showing source files connected to the reconciliations that draw on them', caption: 'A map of source files and the reconciliations drawing on them. Field mappings are held on the source file, so a change applies to every reconciliation that uses it.' },
+        { title: 'Canonical mapping', sub: 'AI proposes, a person confirms', src: 'assets/68b10cc6e0d5b480ee93a33b0a9fb599.jpg', alt: 'Canonical field mapping table with status, source field, mapping type and AI confidence', caption: 'The left side is Kaizen’s re-created canonical model and the right side is the client’s submission. A mapping stays AI pending until a Kaizener confirms it, and confidence is shown beside each proposal.' }
+      ]
+    }
+  };
+  const DECISIONS = [
+    { title: 'Explain every outcome in plain language', body: 'In the prototype, each record shows its determination step by step in plain language, with the rule and source behind it, so a reader never has to decode a status code to know why a record was or was not reported.' },
+    { title: 'Make risky actions accountable', body: 'Suppressing or excluding records changes the numbers a client sees, so it asks for a level, conditions, duration and reason, shows the effect on every outcome count first, and needs a second approver. Suppression hides a value from the client’s view while the full dataset stays available to Kaizen and the audit export.' },
+    { title: 'Never show something half true', body: 'When a data lineage chain is still being rebuilt, the screen says so and shows nothing partial, with the time to check back. Empty states say what to do next, such as clearing a filter or uploading the missing file.' },
+  ];
+
+  const view = this.state.view || 'client';
+  const group = SCREENS[view];
+  const idx = Math.min(this.state['idx_' + view] || 0, group.items.length - 1);
+  const cur = group.items[idx];
+  const open = this.state.open === undefined ? 0 : this.state.open;
+  const RTABS = ['Competitor analysis', 'Wireframes'];
+  const rstage = this.state.rstage || 0;
+  const WSLIDES = [
+    { src: 'assets/46fd64f2da819261efe50cbb19d8cfac.jpg', alt: 'Wireframe of the completion tracker: a left menu, filters for entity, regime, reporting period and status, four count cards, implementation progress by regime, a needs attention list and rule changes affecting eligibility, with four numbered annotations', caption: 'Completion tracker. Four parts: (1) entity, regime and period filters, saved as views; (2) status per regime, drilling to the decision table; (3) top failing rules, drilling to the outcome explorer; (4) eligibility changes surfaced when rules change.' },
+    { src: 'assets/757cff42be2ae4ce7aea36a92209a24a.jpg', alt: 'Wireframe of the outcome explorer for one trade: determination steps with the failing step highlighted, a plain-language explanation of why, and the data lineage for the failed field, with actions to raise a case, suppress or exclude', caption: 'Outcome explorer. Three parts: (1) the real determination steps, with the failing step highlighted; (2) the rule explained in plain language; (3) lineage from the source to the reported field. Raise case, Suppress and Exclude sit at the top.' },
+    { src: 'assets/eb2b64daf9628e479554feac5e9d01de.jpg', alt: 'Wireframe of the configuration screen: thresholds for what counts as failure or requires analysis, saved views, dashboard metrics by role and a placeholder for file structures and the change log', caption: 'Configuration. Four parts: (1) thresholds set per rule type and per regime; (2) views shared with a team or kept private; (3) role-aware dashboards that pick which metrics show; (4) file structures, formats and a change log, with scope still to be defined.' }
+  ];
+  const wi = (((this.state.wi || 0) % WSLIDES.length) + WSLIDES.length) % WSLIDES.length;
+
+  return {
+    contactOpen: !!this.state.contactOpen,
+    contactExpanded: this.state.contactOpen ? 'true' : 'false',
+    toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen, copied: false, copyFailed: false }),
+    closeContact: () => this.setState({ contactOpen: false, copied: false, copyFailed: false }),
+    copyLabel: this.state.copied ? 'Email copied' : (this.state.copyFailed ? 'Email (copying is not available here, select the address)' : 'Email'),
+    copyEmail: () => {
+      const ok = () => this.setState({ copied: true, copyFailed: false });
+      const fail = () => this.setState({ copyFailed: true, copied: false });
+      try { navigator.clipboard.writeText('shirley_lau@hotmail.co.uk').then(ok, fail); } catch (e) { fail(); }
+    },
+    bg: dark ? '#15171C' : '#F6F6F5',
+    ink: dark ? '#E8E9EB' : '#2A2E37',
+    muted: dark ? '#A2A8B3' : '#5C6370',
+    line: dark ? '#2D3139' : '#E1E2E4',
+    panel: dark ? '#1C1F26' : '#EDEDEC',
+    card: dark ? '#21252D' : '#FFFFFF',
+    bar: dark ? '#3D4350' : '#D2D4D8',
+    accent: this.props.accent ?? '#F3D96B',
+
+    showClient: () => this.setState({ view: 'client' }),
+    showInternal: () => this.setState({ view: 'internal' }),
+    clientPressed: view === 'client' ? 'true' : 'false',
+    internalPressed: view === 'internal' ? 'true' : 'false',
+    clientBg: view === 'client' ? 'var(--ink)' : 'transparent',
+    clientFg: view === 'client' ? 'var(--bg)' : 'var(--ink)',
+    internalBg: view === 'internal' ? 'var(--ink)' : 'transparent',
+    internalFg: view === 'internal' ? 'var(--bg)' : 'var(--ink)',
+
+    audienceLine: group.line,
+    screens: group.items.map((s, i) => ({
+      title: s.title,
+      sub: s.sub,
+      pressed: i === idx ? 'true' : 'false',
+      border: i === idx ? 'var(--ink)' : 'var(--line)',
+      bg: i === idx ? 'var(--card)' : 'transparent',
+      stripe: i === idx ? 'inset 4px 0 0 var(--accent)' : 'none',
+      pick: () => this.setState({ ['idx_' + view]: i })
+    })),
+    cur: cur,
+
+    wslide: Object.assign({ n: String(wi + 1), total: String(WSLIDES.length) }, WSLIDES[wi]),
+    wprev: () => this.setState({ wi: (wi + WSLIDES.length - 1) % WSLIDES.length }),
+    wnext: () => this.setState({ wi: (wi + 1) % WSLIDES.length }),
+    wdots: WSLIDES.map((w, i) => ({
+      label: 'Show wireframe ' + (i + 1),
+      pressed: i === wi ? 'true' : 'false',
+      bg: i === wi ? 'var(--ink)' : 'transparent',
+      pick: () => this.setState({ wi: i })
+    })),
+    rtabs: RTABS.map((label, i) => ({
+      label: label,
+      n: String(i + 1),
+      pressed: i === rstage ? 'true' : 'false',
+      bg: i === rstage ? 'var(--ink)' : 'transparent',
+      fg: i === rstage ? 'var(--bg)' : 'var(--ink)',
+      pick: () => this.setState({ rstage: i })
+    })),
+    r1: rstage === 0, r2: rstage === 1,
+
+    decisions: DECISIONS.map((d, i) => ({
+      title: d.title,
+      body: d.body,
+      open: open === i,
+      expanded: open === i ? 'true' : 'false',
+      sign: open === i ? '−' : '+',
+      toggle: () => this.setState({ open: open === i ? -1 : i })
+    }))
+  };
+}
+}
+</script>
+</body>
+</html>

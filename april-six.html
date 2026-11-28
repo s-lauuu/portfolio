@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: April Six, digital marketing design and development for technology brands. By Shirley Lau Portera.">
+<meta property="og:title" content="Case study: April Six">
+<meta property="og:description" content="Case study: April Six, digital marketing design and development for technology brands. By Shirley Lau Portera.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3D96B'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%232A2E37' font-family='sans-serif'%3E%E5%8A%89%3C/text%3E%3C/svg%3E">
+<title>Case study: April Six</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/json" id="dc-components">{"Logo": {"html": "<div role=\"img\" aria-label=\"Shirley Lau Portera\" style=\"display: inline-flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif\">\n<div style=\"flex: none; width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{markBg}}; color: {{markText}}; font-weight: 700; font-size: {{glyphSize}}; line-height: 1; letter-spacing: -0.05em; padding-right: 1px\">{{glyph}}<\/div>\n<sc-if value=\"{{showName}}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"color: {{ink}}; font-weight: 700; font-size: 20px; line-height: 1.02; letter-spacing: -0.025em; white-space: nowrap\">Shirley<br>Lau Portera<\/div>\n<\/sc-if>\n<\/div>", "code": "\nclass Component extends DCLogic {\nrenderVals() {\nreturn {\nink: this.props.ink ?? '#2A2E37',\nmarkBg: this.props.markBg ?? '#F3D96B',\nmarkText: this.props.markText ?? '#2A2E37',\nshowName: this.props.showName ?? true,\nglyph: this.props.glyph ?? 'SLP',\nglyphSize: String(this.props.glyph ?? 'SLP').length > 1 && /[A-Za-z]/.test(String(this.props.glyph ?? 'SLP')) ? '17px' : '26px'\n};\n}\n}\n", "props": "{\"ink\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"markBg\":{\"editor\":\"color\",\"default\":\"#F3D96B\",\"section\":\"Logo\"},\"markText\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"showName\":{\"editor\":\"boolean\",\"default\":true,\"section\":\"Logo\"},\"glyph\":{\"editor\":\"text\",\"default\":\"SLP\",\"section\":\"Logo\"},\"$preview\":{\"width\":180,\"height\":44}}", "head": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Noto+Sans+TC:wght@700&amp;display=swap\">"}}</script>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<noscript><p style="font-family: sans-serif; padding: 24px">This portfolio needs JavaScript to display. Shirley Lau Portera, Lead Product Designer. Email: shirley_lau@hotmail.co.uk</p></noscript>
+<template id="dc-src">
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.72}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="--bg: {{bg}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --panel: {{panel}}; --card: {{card}}; --accent: {{accent}}; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="index.html" aria-label="Shirley Lau Portera, home" style="display: inline-block; text-decoration: none"><dc-import name="Logo" ink="{{ink}}" mark-bg="{{accent}}" glyph="劉" hint-size="180px,44px"></dc-import></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="text-decoration: none; color: var(--muted)">Home</a>
+<a href="index.html" style="text-decoration: none">Work</a>
+<a href="index.html" style="text-decoration: none; color: var(--muted)">About</a>
+<div style="position: relative">
+<button onClick="{{toggleContact}}" aria-expanded="{{contactExpanded}}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px 0 14px; border: 0; border-radius: 99px; background: var(--accent); color: #2A2E37; font: 600 15px 'Inter', sans-serif; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.5 19c1.2-2.4 3.2-3.5 5.5-3.5s4.3 1.1 5.5 3.5"></path></svg>Contact</button>
+<sc-if value="{{contactOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Contact details" style="position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: 380px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 12px 24px 8px; background: var(--card); color: var(--ink); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); text-align: left; font-weight: 400">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px"><span style="font-size: 14px; color: var(--muted)">Contact</span><button onClick="{{closeContact}}" aria-label="Close contact details" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line)">
+<div style="min-width: 0"><div style="font-size: 13px; color: var(--muted)" aria-live="polite">{{copyLabel}}</div><div style="font-size: 18px; font-weight: 500; overflow-wrap: anywhere">shirley_lau@hotmail.co.uk</div></div>
+<button onClick="{{copyEmail}}" aria-label="Copy email address" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path></svg></button>
+</div>
+<a href="https://www.linkedin.com/in/shirley-lauuuu/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">LinkedIn</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">linkedin.com/in/shirley-lauuuu</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+<a href="Shirley-Lau-Portera-CV.pdf" download="Shirley-Lau-Portera-CV.pdf" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 10px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">CV</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">Shirley-Lau-Portera-CV.pdf</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+</div>
+</sc-if>
+</div>
+</nav>
+</div>
+</header>
+
+<main style="padding: 64px 0 96px; overflow-x: clip">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
+<div style="flex: 5 1 380px; min-width: 0">
+<a href="index.html" style="display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--muted)">Back to work</a>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -0.035em">April Six</h1>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 22px; line-height: 1.45; color: var(--muted)">Digital marketing design and development for technology brands, at a marketing agency focused on the technology sector.</p>
+</div>
+<div style="flex: 6 1 460px; min-width: 0; margin-right: min(0px, calc((1136px - 100vw) / 2))">
+<figure style="margin: 0">
+<div style="padding: 14px 0 14px 14px; background: #23262E; border-radius: 22px 0 0 22px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2)">
+<div style="aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px 0 0 8px; background: #F3E3A0"><img src="assets/5db49d2dd22b16143746aa605be573fa.jpg" alt="A responsive landing page for VMware shown across a desktop, laptop, tablet and phone" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center"></div>
+</div>
+</figure>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 40px 0 56px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Company</div><div style="font-weight: 500">April Six, London</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Role</div><div style="font-weight: 500">Digital Designer/<br>Developer</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Years</div><div style="font-weight: 500">2017 to 2020</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Sector</div><div style="font-weight: 500">Technology</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Scope</div><div style="font-weight: 500">Design, front-end development, UX</div></div>
+</div>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 72px; padding-top: 32px; border-top: 1px solid var(--line)">
+<h2 style="flex: 4 1 220px; margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">About the work</h2>
+<div style="flex: 8 1 420px; min-width: 0; max-width: 700px">I designed and built digital marketing assets and web experiences for technology clients: responsive HTML emails, static and animated HTML5 banners, landing pages and front-end websites. I also led UX and design processes on client projects, from wireframes and interactive prototypes to A/B testing.</div>
+</section>
+
+<!-- WORK -->
+<section style="padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="max-width: 680px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">The work</h2>
+
+</div>
+
+<div role="group" aria-label="Types of work" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 10px; border: 2px solid var(--ink); border-radius: 99px; background: {{t.bg}}; color: {{t.fg}}; font-weight: 600; font-size: 16px; cursor: pointer"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #2A2E37; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{t.n}}</span>{{t.label}}</button>
+</sc-for>
+</div>
+
+<div aria-live="polite">
+
+<!-- BANNERS -->
+<sc-if value="{{t0}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px">
+<div style="max-width: 640px; color: var(--muted)">Animated HTML5 banners for HP, designed and coded from scratch in three sizes. The previews below play the banner animation, and the live versions are HTML.</div>
+<div role="group" aria-label="Choose a banner kit" style="display: inline-flex; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 99px">
+<button onClick="{{showK0}}" aria-pressed="{{k0Pressed}}" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: {{k0Bg}}; color: {{k0Fg}}; font-weight: 600; font-size: 14px; cursor: pointer">Advanced kit</button>
+<button onClick="{{showK1}}" aria-pressed="{{k1Pressed}}" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: {{k1Bg}}; color: {{k1Fg}}; font-weight: 600; font-size: 14px; cursor: pointer">General kit</button>
+</div>
+</div>
+
+<sc-if value="{{k0}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: nowrap; gap: 24px; align-items: flex-start">
+<figure style="flex: 300 1 0; min-width: 0; max-width: 300px; margin: 0"><img src="assets/3896c9282d91a87b9e272cdd0c6f114f.gif" width="300" height="250" alt="Animated 300 by 250 HP banner in German about printer security: a company sign slides in, then a message and a Mehr erfahren button appear" style="display: block; width: 100%; height: auto; border: 1px solid var(--line)"><figcaption style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">300 × 250</figcaption></figure>
+<figure style="flex: 300 1 0; min-width: 0; max-width: 300px; margin: 0"><img src="assets/df97dbaac7b0bf007d81047d8875e422.gif" width="300" height="600" alt="Animated 300 by 600 HP banner in German about printer security" style="display: block; width: 100%; height: auto; border: 1px solid var(--line)"><figcaption style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">300 × 600</figcaption></figure>
+<figure style="flex: 728 1 0; min-width: 0; max-width: 728px; margin: 0"><img src="assets/7c731e62e6329492382086098f3e0891.gif" width="728" height="90" alt="Animated 728 by 90 HP leaderboard banner in German about printer security" style="display: block; width: 100%; height: auto; border: 1px solid var(--line)"><figcaption style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">728 × 90</figcaption></figure>
+</div>
+</sc-if>
+
+<sc-if value="{{k1}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: nowrap; gap: 24px; align-items: flex-start">
+<figure style="flex: 300 1 0; min-width: 0; max-width: 300px; margin: 0"><img src="assets/fae7bebb3166876fe174c9dc43c62529.gif" width="300" height="250" alt="Animated 300 by 250 HP banner in German about the e-book on printer security, with a Herunterladen button" style="display: block; width: 100%; height: auto; border: 1px solid var(--line)"><figcaption style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">300 × 250</figcaption></figure>
+<figure style="flex: 300 1 0; min-width: 0; max-width: 300px; margin: 0"><img src="assets/7e3f1aa8c4a52e569ff7488ab03e7aa5.gif" width="300" height="600" alt="Animated 300 by 600 HP banner in German about the e-book on printer security" style="display: block; width: 100%; height: auto; border: 1px solid var(--line)"><figcaption style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">300 × 600</figcaption></figure>
+<figure style="flex: 728 1 0; min-width: 0; max-width: 728px; margin: 0"><img src="assets/ddbe189ee5c2007e64deb9a27dc7adae.gif" width="728" height="90" alt="Animated 728 by 90 HP leaderboard banner in German about the e-book on printer security" style="display: block; width: 100%; height: auto; border: 1px solid var(--line)"><figcaption style="margin: 8px 0 0; font-size: 13px; color: var(--muted)">728 × 90</figcaption></figure>
+</div>
+</sc-if>
+
+
+</sc-if>
+
+<!-- EMAILS -->
+<sc-if value="{{t1}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 680px; margin-bottom: 24px; color: var(--muted)">Responsive and Outlook-friendly HTML emails, designed and built for client campaigns.</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<figure style="margin: 0"><div style="aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/896dd9eb4ed7f65235d82a684d4f6a5f.jpg" alt="Lenovo email designs shown on a grey background" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">Lenovo</span><span style="display: block; font-size: 14px; color: var(--muted)">Responsive and OFT emails across several campaigns. Photoshop, HTML and CSS.</span></figcaption></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/e468f8c906f27103f9eafeb7d71bf370.jpg" alt="AMD This is EPYC campaign email and landing page on a phone and desktop" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">AMD</span><span style="display: block; font-size: 14px; color: var(--muted)">Landing page and email templates for the This is EPYC campaign.</span></figcaption></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/14322bbc6370d440fbb6f05a586f525a.jpg" alt="O2 Business and Samsung Office in a Box email: a header with the Samsung Galaxy S10 and S10+, an offer to claim an office kit worth 220 pounds, a kit graphic and a call to action" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">O2 Business and Samsung</span><span style="display: block; font-size: 14px; color: var(--muted)">HTML email for the Office in a Box promotion, April 2019.</span></figcaption></figure>
+</div>
+</sc-if>
+
+<!-- LANDING PAGES -->
+<sc-if value="{{t2}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 680px; margin-bottom: 24px; color: var(--muted)">Responsive landing pages, designed and built with Bootstrap and vanilla HTML, CSS and JS.</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<figure style="margin: 0"><div style="aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/5db49d2dd22b16143746aa605be573fa.jpg" alt="VMware landing page across several devices" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">VMware</span><span style="display: block; font-size: 14px; color: var(--muted)">Responsive landing page for service providers. Designed in XD, built with Bootstrap 4.</span></figcaption></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/1c8d1e080c5b2912af298716b8cdd028.jpg" alt="O2 contact enquiry page" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">O2</span><span style="display: block; font-size: 14px; color: var(--muted)">Contact enquiry page for existing customers. XD, vanilla HTML, CSS and JS.</span></figcaption></figure>
+<figure style="margin: 0"><div style="aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/a0479e739b85c30e21f7cd7dc1c2c409.jpg" alt="Intapp landing pages and HTML5 banners for different audiences" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">Intapp</span><span style="display: block; font-size: 14px; color: var(--muted)">Landing pages for different audiences, with matching HTML5 ad banners.</span></figcaption></figure>
+</div>
+</sc-if>
+
+<!-- WIREFRAMES AND DESIGN -->
+<sc-if value="{{t3}}" hint-placeholder-val="{{ false }}">
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<figure style="flex: 2 1 440px; min-width: 0; margin: 0"><div style="aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/b532ec652c524b14e851333f7037e082.jpg" alt="Wireframes and visual design for a mobile phone e-commerce website for a Vodafone partner" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 20px">HyperMobile (Vodafone partner)</span><span style="display: block; font-size: 14px; color: var(--muted)">UX wireframes and visual design for a mobile phone e-commerce site, in XD.</span></figcaption></figure>
+<figure style="flex: 1 1 320px; min-width: 0; max-width: 420px; margin: 0"><div style="overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel)"><img src="assets/cc4c64c254d712dc1fe3968fbbc552e5.jpg" alt="The HyperMobile desktop homepage design: a dark header with navigation, a Vodafone 4G coverage hero banner, three Samsung Galaxy S9 deal cards, customer reviews and a footer" style="display: block; width: 100%; height: auto"></div><figcaption style="margin: 10px 0 0"><span style="display: block; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 20px">HyperMobile homepage</span><span style="display: block; font-size: 14px; color: var(--muted)">Desktop homepage design for the Vodafone partner site, in XD.</span></figcaption></figure>
+
+</div>
+</sc-if>
+
+</div>
+</section>
+
+<!-- BRANDS -->
+<section style="padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="max-width: 680px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Brands I worked with</h2>
+<p style="margin: 0; color: var(--muted)">Technology brands I designed and built for at April Six.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px">
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/08338f7927463cea09f5e7a17432fb61.png" alt="AMD" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/d1cdb6f0528dd86a374c315fbb22f668.png" alt="AWS" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/f2939beed549e3c3b4208d2c6a3b1712.png" alt="Cisco" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/e2c0096083a98d67fbb12c611d24be98.png" alt="Cogeco" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/e6b6ac47711357cfcc056d80e9c67c1f.png" alt="Egnyte" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/5f01344c6c120bb3305e62a1107198cd.png" alt="HP" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/3b29a4c045e7433feaf62a191b66db33.png" alt="Intapp" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/0ed1e68599a83b64509d6f2527f7f5a8.png" alt="Lenovo" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/5764f1aeeab5885a6e8830a4f2fde6a3.png" alt="O2" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/216c6fe3e55785986e11169e5509838c.png" alt="Pure Storage" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/fdf7c89f4448ccb0b08d72ca721b70ac.png" alt="Qlik" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/aae388c0265a47507012ef6e6997ef23.png" alt="Rockwell Automation" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/bedae65c522ae51970a9c46b7cd5997e.png" alt="Symantec" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div style="aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel)"><img src="assets/e865555af833da6b81409c1ff7926c38.png" alt="VMware" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+</div>
+</section>
+
+<nav aria-label="Case studies" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--ink)">
+<a href="hub-2-0.html" style="text-decoration: none; max-width: 360px"><span style="display: block; font-size: 14px; color: var(--muted)">Previous</span><strong style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">Hub 2.0</strong></a>
+<a href="index.html" style="text-decoration: none; max-width: 360px; text-align: right"><span style="display: block; font-size: 14px; color: var(--muted)">Back to</span><strong style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">All work</strong></a>
+</nav>
+</div>
+</main>
+
+<footer style="padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px"><span>© 2026 Shirley Lau Portera</span><span><br></span></div>
+</footer>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F3D96B","section":"Appearance"},"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+renderVals() {
+  const dark = (this.props.theme ?? 'light') === 'dark';
+  const TABS = ['Animated banners', 'Emails', 'Landing pages', 'Wireframes and design'];
+  const tab = this.state.tab || 0;
+  const kit = this.state.kit || 0;
+  return {
+    contactOpen: !!this.state.contactOpen,
+    contactExpanded: this.state.contactOpen ? 'true' : 'false',
+    toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen, copied: false, copyFailed: false }),
+    closeContact: () => this.setState({ contactOpen: false, copied: false, copyFailed: false }),
+    copyLabel: this.state.copied ? 'Email copied' : (this.state.copyFailed ? 'Email (copying is not available here, select the address)' : 'Email'),
+    copyEmail: () => {
+      const ok = () => this.setState({ copied: true, copyFailed: false });
+      const fail = () => this.setState({ copyFailed: true, copied: false });
+      try { navigator.clipboard.writeText('shirley_lau@hotmail.co.uk').then(ok, fail); } catch (e) { fail(); }
+    },
+    bg: dark ? '#15171C' : '#F6F6F5',
+    ink: dark ? '#E8E9EB' : '#2A2E37',
+    muted: dark ? '#A2A8B3' : '#5C6370',
+    line: dark ? '#2D3139' : '#E1E2E4',
+    panel: dark ? '#1C1F26' : '#EDEDEC',
+    card: dark ? '#21252D' : '#FFFFFF',
+    accent: this.props.accent ?? '#F3D96B',
+    tabs: TABS.map((label, i) => ({
+      label: label,
+      n: String(i + 1),
+      pressed: i === tab ? 'true' : 'false',
+      bg: i === tab ? 'var(--ink)' : 'transparent',
+      fg: i === tab ? 'var(--bg)' : 'var(--ink)',
+      pick: () => this.setState({ tab: i })
+    })),
+    t0: tab === 0, t1: tab === 1, t2: tab === 2, t3: tab === 3,
+    k0: kit === 0, k1: kit === 1,
+    showK0: () => this.setState({ kit: 0 }),
+    showK1: () => this.setState({ kit: 1 }),
+    k0Pressed: kit === 0 ? 'true' : 'false',
+    k1Pressed: kit === 1 ? 'true' : 'false',
+    k0Bg: kit === 0 ? 'var(--ink)' : 'transparent',
+    k0Fg: kit === 0 ? 'var(--bg)' : 'var(--ink)',
+    k1Bg: kit === 1 ? 'var(--ink)' : 'transparent',
+    k1Fg: kit === 1 ? 'var(--bg)' : 'var(--ink)'
+  };
+}
+}
+</script>
+</body>
+</html>

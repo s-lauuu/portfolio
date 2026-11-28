@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: User management, an access-administration area for clients, partners and internal teams. By Shirley Lau Portera.">
+<meta property="og:title" content="Case study: User management">
+<meta property="og:description" content="Case study: User management, an access-administration area for clients, partners and internal teams. By Shirley Lau Portera.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3D96B'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%232A2E37' font-family='sans-serif'%3E%E5%8A%89%3C/text%3E%3C/svg%3E">
+<title>Case study: User management</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="application/json" id="dc-components">{"Logo": {"html": "<div role=\"img\" aria-label=\"Shirley Lau Portera\" style=\"display: inline-flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif\">\n<div style=\"flex: none; width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: {{markBg}}; color: {{markText}}; font-weight: 700; font-size: {{glyphSize}}; line-height: 1; letter-spacing: -0.05em; padding-right: 1px\">{{glyph}}<\/div>\n<sc-if value=\"{{showName}}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"color: {{ink}}; font-weight: 700; font-size: 20px; line-height: 1.02; letter-spacing: -0.025em; white-space: nowrap\">Shirley<br>Lau Portera<\/div>\n<\/sc-if>\n<\/div>", "code": "\nclass Component extends DCLogic {\nrenderVals() {\nreturn {\nink: this.props.ink ?? '#2A2E37',\nmarkBg: this.props.markBg ?? '#F3D96B',\nmarkText: this.props.markText ?? '#2A2E37',\nshowName: this.props.showName ?? true,\nglyph: this.props.glyph ?? 'SLP',\nglyphSize: String(this.props.glyph ?? 'SLP').length > 1 && /[A-Za-z]/.test(String(this.props.glyph ?? 'SLP')) ? '17px' : '26px'\n};\n}\n}\n", "props": "{\"ink\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"markBg\":{\"editor\":\"color\",\"default\":\"#F3D96B\",\"section\":\"Logo\"},\"markText\":{\"editor\":\"color\",\"default\":\"#2A2E37\",\"section\":\"Logo\"},\"showName\":{\"editor\":\"boolean\",\"default\":true,\"section\":\"Logo\"},\"glyph\":{\"editor\":\"text\",\"default\":\"SLP\",\"section\":\"Logo\"},\"$preview\":{\"width\":180,\"height\":44}}", "head": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Noto+Sans+TC:wght@700&amp;display=swap\">"}}</script>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<noscript><p style="font-family: sans-serif; padding: 24px">This portfolio needs JavaScript to display. Shirley Lau Portera, Lead Product Designer. Email: shirley_lau@hotmail.co.uk</p></noscript>
+<template id="dc-src">
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.72}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="--bg: {{bg}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --panel: {{panel}}; --card: {{card}}; --bar: {{bar}}; --accent: {{accent}}; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="index.html" aria-label="Shirley Lau Portera, home" style="display: inline-block; text-decoration: none"><dc-import name="Logo" ink="{{ink}}" mark-bg="{{accent}}" glyph="劉" hint-size="180px,44px"></dc-import></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="text-decoration: none; color: var(--muted)">Home</a>
+<a href="index.html" style="text-decoration: none">Work</a>
+<a href="index.html" style="text-decoration: none; color: var(--muted)">About</a>
+<div style="position: relative">
+<button onClick="{{toggleContact}}" aria-expanded="{{contactExpanded}}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px 0 14px; border: 0; border-radius: 99px; background: var(--accent); color: #2A2E37; font: 600 15px 'Inter', sans-serif; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.5 19c1.2-2.4 3.2-3.5 5.5-3.5s4.3 1.1 5.5 3.5"></path></svg>Contact</button>
+<sc-if value="{{contactOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Contact details" style="position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: 380px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 12px 24px 8px; background: var(--card); color: var(--ink); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); text-align: left; font-weight: 400">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px"><span style="font-size: 14px; color: var(--muted)">Contact</span><button onClick="{{closeContact}}" aria-label="Close contact details" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line)">
+<div style="min-width: 0"><div style="font-size: 13px; color: var(--muted)" aria-live="polite">{{copyLabel}}</div><div style="font-size: 18px; font-weight: 500; overflow-wrap: anywhere">shirley_lau@hotmail.co.uk</div></div>
+<button onClick="{{copyEmail}}" aria-label="Copy email address" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path></svg></button>
+</div>
+<a href="https://www.linkedin.com/in/shirley-lauuuu/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">LinkedIn</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">linkedin.com/in/shirley-lauuuu</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+<a href="Shirley-Lau-Portera-CV.pdf" download="Shirley-Lau-Portera-CV.pdf" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 10px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+<span style="min-width: 0"><span style="display: block; font-size: 13px; color: var(--muted)">CV</span><span style="display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere">Shirley-Lau-Portera-CV.pdf</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M5 20v-6a5 5 0 0 1 5-5h9"></path><path d="M15 5l4 4-4 4"></path></svg>
+</a>
+</div>
+</sc-if>
+</div>
+</nav>
+</div>
+</header>
+
+<main style="padding: 64px 0 96px; overflow-x: clip">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
+<div style="flex: 5 1 380px; min-width: 0">
+<a href="index.html" style="display: inline-block; margin-bottom: 32px; font-size: 15px; color: var(--muted)">Back to work</a>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -0.035em">User management</h1>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 22px; line-height: 1.45; color: var(--muted)">An access-administration area in Kaizen Hub where internal teams, partners and clients manage who can see and do what, using users, roles and user groups.</p>
+</div>
+<div style="flex: 6 1 460px; min-width: 0; margin-right: min(0px, calc((1136px - 100vw) / 2 - 80px))">
+<figure style="margin: 0">
+<div style="padding: 14px 0 14px 14px; background: #23262E; border-radius: 22px 0 0 22px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2)">
+<div style="aspect-ratio: 16 / 8.5; overflow: hidden; border-radius: 8px 0 0 8px; background: #FFFFFF">
+<img src="assets/ba550e25d39586eb091be101d8a0b707.jpg" alt="A close-up of the User management access administration dashboard: counts of users, roles, user groups and audit entries and a recent activity list, shown on a monitor that continues off the edge of the page" style="display: block; width: 130%; max-width: none; height: auto; margin-left: -22%">
+</div>
+</div>
+</figure>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 40px 0 56px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Company</div><div style="font-weight: 500">Kaizen Reporting</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Role</div><div style="font-weight: 500">Lead Product Designer<br>Product Owner</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Scope</div><div style="font-weight: 500">UX strategy, UI design, prototyping</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Year</div><div style="font-weight: 500">2026</div></div>
+<div style="flex: 1 1 180px"><div style="font-size: 14px; color: var(--muted)">Used by</div><div style="font-weight: 500">Kaizen staff, partners and clients</div></div>
+</div>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px 72px; padding-top: 32px; border-top: 1px solid var(--line)">
+<h2 style="flex: 4 1 220px; margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">The problem</h2>
+<div style="flex: 8 1 420px; min-width: 0; max-width: 700px">Access to Kaizen Hub was managed entirely by Kaizen internally, so clients depended on Kaizen for every new user and every permission change. We wanted a more user-friendly process that puts clients in control, so they can create their own users and set their own permissions.</div>
+</section>
+
+<!-- DISCOVERY AND RESEARCH -->
+<section style="padding-top: 32px; margin-top: 56px; border-top: 1px solid var(--line)">
+<div style="max-width: 680px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Discovery and research</h2>
+
+</div>
+
+<div role="group" aria-label="Process steps" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{stages}}" as="st" hint-placeholder-count="5">
+<button onClick="{{st.pick}}" aria-pressed="{{st.pressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 10px; border: 2px solid var(--ink); border-radius: 99px; background: {{st.bg}}; color: {{st.fg}}; font-weight: 600; font-size: 16px; cursor: pointer"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: {{st.dotBg}}; color: #2A2E37; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{st.n}}</span>{{st.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start" aria-live="polite">
+
+<!-- 1 DISCOVER -->
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 4 1 320px; min-width: 0; max-width: 460px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Understand how access works today</h3>
+
+<p style="margin: 0; color: var(--muted)">What we found: access was managed entirely by Kaizen internally, which is what the redesign set out to change.<br><br>We needed to understand who and how the users internally and externally were going to be using this feature.</p>
+</div>
+<div style="flex: 7 1 480px; min-width: 0">
+<div style="padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px">
+<div style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 20px; letter-spacing: -0.015em; margin-bottom: 4px">Who uses User Management</div>
+<p style="margin: 0 0 12px; font-size: 15px; color: var(--muted)">Three kinds of admin manage access. Everyone else moves through states.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 16px; font-size: 13px; color: var(--muted)">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #DCEBFF; border: 1px solid #7FB0F5"></span>Setting up a new client, from Kaizen to the client’s own admin</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #D6EFDC; border: 1px solid #7CC48E"></span>The only state in which a person can sign in</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+
+<div style="padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px">
+<div style="font-weight: 600; font-size: 14px; margin-bottom: 10px">Kaizen internal admin <span style="font-weight: 400; color: var(--muted)">every tenant</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid #7FB0F5; border-radius: 12px; background: #DCEBFF; color: #2A2E37; font-size: 14px; line-height: 1.35">Set up global and tenant roles</div>
+<div aria-hidden="true" style="flex: none; align-self: center; color: var(--muted); font-size: 18px">›</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid #7FB0F5; border-radius: 12px; background: #DCEBFF; color: #2A2E37; font-size: 14px; line-height: 1.35">Create Kaizen-managed user groups</div>
+<div aria-hidden="true" style="flex: none; align-self: center; color: var(--muted); font-size: 18px">›</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid #7FB0F5; border-radius: 12px; background: #DCEBFF; color: #2A2E37; font-size: 14px; line-height: 1.35">Invite the client’s first admin</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Suspend a compromised account</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Cover an absent colleague’s clients</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Review the audit log across tenants</div>
+</div>
+</div>
+
+<div style="padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px">
+<div style="font-weight: 600; font-size: 14px; margin-bottom: 10px">Partner administrator <span style="font-weight: 400; color: var(--muted)">only the clients they act for</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Pick a client they act for</div>
+<div aria-hidden="true" style="flex: none; align-self: center; color: var(--muted); font-size: 18px">›</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Create tenant roles (global ones are Kaizen’s)</div>
+<div aria-hidden="true" style="flex: none; align-self: center; color: var(--muted); font-size: 18px">›</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Build their own user groups (Path A)</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Invite and manage the client’s users</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px dashed var(--ink); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Request a change to a Kaizen-managed group</div>
+</div>
+</div>
+
+<div style="padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px">
+<div style="font-weight: 600; font-size: 14px; margin-bottom: 10px">Client administrator <span style="font-weight: 400; color: var(--muted)">their own firm only</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid #7FB0F5; border-radius: 12px; background: #DCEBFF; color: #2A2E37; font-size: 14px; line-height: 1.35">Accept the invite and sign in</div>
+<div aria-hidden="true" style="flex: none; align-self: center; color: var(--muted); font-size: 18px">›</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid #7FB0F5; border-radius: 12px; background: #DCEBFF; color: #2A2E37; font-size: 14px; line-height: 1.35">Add users in bulk and assign user groups</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Unlock or reset a locked account</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Download the user list, check the audit log</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Give an auditor access with an end date</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35">Offboard a leaver by deactivating them</div>
+</div>
+</div>
+
+<div style="padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px">
+<div style="font-weight: 600; font-size: 14px; margin-bottom: 4px">Hub users <span style="font-weight: 400; color: var(--muted)">the people being managed, and the states their account moves through</span></div>
+<p style="margin: 0 0 10px; font-size: 13px; color: var(--muted)">An active account can be locked or suspended and returned to active, and can be deactivated.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35"><strong style="font-weight: 600">Invite pending</strong><br><span style="color: var(--muted)">not signed in yet</span></div>
+<div aria-hidden="true" style="flex: none; align-self: center; color: var(--muted); font-size: 18px">›</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid #7CC48E; border-radius: 12px; background: #D6EFDC; color: #2A2E37; font-size: 14px; line-height: 1.35"><strong style="font-weight: 600">Active</strong><br>can sign in</div>
+<div aria-hidden="true" style="flex: none; align-self: center; color: var(--muted); font-size: 18px">›</div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35"><strong style="font-weight: 600">Access ended</strong><br><span style="color: var(--muted)">end date reached</span></div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35"><strong style="font-weight: 600">Locked</strong><br><span style="color: var(--muted)">after failed sign-ins</span></div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35"><strong style="font-weight: 600">Suspended</strong><br><span style="color: var(--muted)">sign-in blocked</span></div>
+<div style="flex: 1 1 140px; max-width: 190px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.35"><strong style="font-weight: 600">Deactivated</strong><br><span style="color: var(--muted)">history kept</span></div>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+</sc-if>
+
+<!-- 2 RESEARCH -->
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 4 1 320px; min-width: 0; max-width: 460px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Talk to the people who manage access</h3>
+<p style="margin: 0 0 14px; color: var(--muted)"><font color="#2a2e37"></font><span>Understanding the personas that would use the tool helped shape the design. Internal Kaizen users, partner administrators and client administrators.</span></p>
+
+</div>
+<div style="flex: 7 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 100%; min-width: 0; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px">
+<div style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px; letter-spacing: -0.015em">Interview notes</div>
+<div style="margin: 2px 0 14px; font-size: 14px; color: var(--muted)">Sales Ops, internal Kaizen user</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 0 1px var(--ink)"></span><span>Internal ssers want to see an audit trail of who changed what, and when.</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 0 1px var(--ink)"></span><span>Users want to download a list of their users.</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 0 1px var(--ink)"></span><span>A simpler, more user-friendly approach for clients would ease the workload on Sales Ops.</span></li>
+</ul>
+
+</div>
+
+<div style="flex: 1 1 100%; min-width: 0; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px">
+<div style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px; letter-spacing: -0.015em">Client feedback</div>
+<div style="margin: 2px 0 14px; font-size: 14px; color: var(--muted)">Features clients would like</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 0 1px var(--ink)"></span><span>Add a user or suspend a user quickly, without asking Kaizen, to save time.</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 0 1px var(--ink)"></span><span>Grant cover access when a colleague is away, so someone has temporary access to their clients.</span></li>
+</ul>
+</div>
+
+</div>
+</sc-if>
+
+<!-- 3 DEFINE -->
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 4 1 320px; min-width: 0; max-width: 460px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Agree one model everyone understands</h3>
+<p style="margin: 0 0 14px; color: var(--muted)">The design rests on a simple chain. Users belong to user groups, user groups bundle roles, and roles carry permissions. A person’s permissions are the union of every user group they belong to.</p>
+<p style="margin: 0 0 14px; color: var(--muted)">Two access paths decide who builds the groups: clients build their own, or Kaizen configures them and clients assign them.</p>
+
+</div>
+<div style="flex: 7 1 480px; min-width: 0; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div style="flex: 1 1 110px; padding: 16px 12px; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; text-align: center; font-weight: 600">Users</div>
+<div aria-hidden="true" style="flex: none; width: 24px; height: 2px; background: var(--ink)"></div>
+<div style="flex: 1 1 110px; padding: 16px 12px; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; text-align: center; font-weight: 600">User groups</div>
+<div aria-hidden="true" style="flex: none; width: 24px; height: 2px; background: var(--ink)"></div>
+<div style="flex: 1 1 110px; padding: 16px 12px; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; text-align: center; font-weight: 600">Roles</div>
+<div aria-hidden="true" style="flex: none; width: 24px; height: 2px; background: var(--ink)"></div>
+<div style="flex: 1 1 110px; padding: 16px 12px; background: var(--accent); color: #2A2E37; border: 2px solid var(--ink); border-radius: 12px; text-align: center; font-weight: 600">Permissions</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center">
+<div style="flex: 1 1 110px">belong to any number of</div><div style="flex: none; width: 24px"></div>
+<div style="flex: 1 1 110px">apply to legal entities and bundle</div><div style="flex: none; width: 24px"></div>
+<div style="flex: 1 1 110px">are global or tenant scope, and carry</div><div style="flex: none; width: 24px"></div>
+<div style="flex: 1 1 110px">add up to effective access</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line)">
+<div style="flex: 1 1 220px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px"><div style="font-weight: 600; margin-bottom: 4px">Path A: self-service</div><div style="font-size: 15px; color: var(--muted)">Client admins build and edit their own user groups from the roles available to them.</div></div>
+<div style="flex: 1 1 220px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px"><div style="font-weight: 600; margin-bottom: 4px">Path B: Kaizen-managed</div><div style="font-size: 15px; color: var(--muted)">Kaizen configures the user groups. Clients assign them and request new combinations.</div></div>
+</div>
+<p style="margin: 18px 0 0; font-size: 13px; color: var(--muted)">Recreated from the final design. Replace with your own model diagram if you have one.</p>
+</div>
+</sc-if>
+
+<!-- 4 DESIGN -->
+<sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 4 1 320px; min-width: 0; max-width: 460px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Quick prototype with Claude Design</h3>
+<p style="margin: 0 0 14px; color: var(--muted)">AI narrowed the gap between design and code. The workflow shifted from Figma to a working prototype created in Claude Design fast to get business sign-off and handover to development team.&nbsp;</p>
+
+</div>
+<div style="flex: 7 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
+<figure style="flex: 1 1 100%; min-width: 0; margin: 0">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="assets/7b945bbfc111d2cf6fb9cb3d898d0bab.jpg" alt="Claude Design with the chat panel on the left describing the features added to the user management prototype, and the Identity and Access Management v2 overview on the right, with a How access works chain from users to groups, roles and permissions, count cards and recent activity" style="display: block; width: 100%; height: auto"></div>
+
+</figure>
+
+
+
+
+
+
+
+</div>
+</sc-if>
+
+</div>
+</section>
+
+<!-- BEFORE AND AFTER -->
+<section style="padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="max-width: 640px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Before and after</h2>
+<p style="margin: 0; color: var(--muted); width: 910px; height: 25px">From access managed entirely by Kaizen internally to an area clients can run themselves.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 28px; align-items: flex-start">
+<figure style="flex: 1 1 460px; min-width: 0; margin: 0">
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 99px; font-weight: 600; font-size: 14px">Before</div>
+<div style="aspect-ratio: 1710 / 973; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px"><img src="assets/399bf0afdd33e138252c330ae50370d6.jpg" alt="The previous Identity and Access Management dashboard, with a dark navy side bar, a section menu for accounts, entities, users, groups, policies and service accounts, resource counts and a security status checklist" style="display: block; width: 100%; height: 100%; object-fit: contain"></div>
+
+</figure>
+<figure style="flex: 1 1 460px; min-width: 0; margin: 0">
+<div style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 99px; background: var(--accent); color: #2A2E37; font-weight: 600; font-size: 14px">After</div>
+<div style="aspect-ratio: 1710 / 973; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px"><img src="assets/ba550e25d39586eb091be101d8a0b707.jpg" alt="The access administration dashboard with counts of users, roles, user groups and audit entries, and a recent activity list" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div>
+
+</figure>
+</div>
+</section>
+
+<!-- SCREENS -->
+<section style="padding-top: 32px; margin-top: 56px; border-top: 1px solid var(--line)">
+<div style="max-width: 640px; margin-bottom: 28px">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">The screens</h2>
+<p style="margin: 0; color: var(--muted)">Step through the main areas. Sample data throughout.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 280px; max-width: 340px; min-width: 0">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{screens}}" as="s" hint-placeholder-count="7">
+<li><button onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="width: 100%; text-align: left; padding: 14px 16px; border: 1px solid {{s.border}}; border-radius: 12px; background: {{s.bg}}; color: var(--ink); cursor: pointer; box-shadow: {{s.stripe}}"><span style="display: block; font-weight: 600; font-size: 16px">{{s.title}}</span><span style="display: block; margin-top: 2px; font-size: 14px; color: var(--muted)">{{s.sub}}</span></button></li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 3 1 560px; min-width: 0">
+<div style="background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="{{cur.src}}" alt="{{cur.alt}}" style="display: block; width: 100%; height: auto"></div>
+<p style="margin: 16px 0 0; max-width: 760px; font-size: 16px; color: var(--muted)">{{cur.caption}}</p>
+</div>
+</div>
+</section>
+
+<!-- DECISIONS -->
+<section style="display: flex; flex-wrap: wrap; gap: 24px 72px; padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line)">
+<div style="flex: 4 1 220px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 28px; letter-spacing: -0.02em">Design decisions</h2>
+
+</div>
+<div style="flex: 8 1 480px; min-width: 0; max-width: 760px; border-top: 2px solid var(--ink)">
+<sc-for list="{{decisions}}" as="d" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid var(--line)">
+<h3 style="margin: 0; font-size: 20px"><button onClick="{{d.toggle}}" aria-expanded="{{d.expanded}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: var(--ink); font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 22px; letter-spacing: -0.015em; text-align: left; cursor: pointer">{{d.title}}<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; font-family: 'Inter', sans-serif; font-weight: 500">{{d.sign}}</span></button></h3>
+<sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 0 24px; max-width: 640px; color: var(--muted)">{{d.body}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<nav aria-label="Case studies" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--ink)">
+<a href="completeness-controls.html" style="text-decoration: none; max-width: 360px"><span style="display: block; font-size: 14px; color: var(--muted)">Previous</span><strong style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">Completeness Controls</strong></a>
+<a href="index.html" style="text-decoration: none; max-width: 360px; text-align: right"><span style="display: block; font-size: 14px; color: var(--muted)">Back to</span><strong style="font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 18px">All work</strong></a>
+</nav>
+</div>
+</main>
+
+<footer style="padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px">
+<span>© 2026 Shirley Lau Portera</span>
+
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F3D96B","section":"Appearance"},"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1440,"height":5300}}'>
+class Component extends DCLogic {
+renderVals() {
+  const dark = (this.props.theme ?? 'light') === 'dark';
+  const SCREENS = [
+    { title: 'Dashboard', sub: 'Counts and recent activity', src: 'assets/ba550e25d39586eb091be101d8a0b707.jpg', alt: 'Access administration dashboard with counts of users, roles, user groups and audit entries, and a recent activity list', caption: 'The landing page counts users, roles, user groups and audit entries, and lists recent activity with who did what and when. Each count is a way in to its list.' },
+    { title: 'Edit user', sub: 'Effective access, live', src: 'assets/7a8eb97855921d3ed9e98f9b80cb01c3.jpg', alt: 'Edit user page with details, password actions, user group assignment and an effective access panel', caption: 'A user can belong to any number of user groups, and their permissions are the union of all of them. The Effective access panel on the right counts the permissions, roles and user groups that result, and expands by area, so the effect of a change is visible as it is made.' },
+    { title: 'Roles', sub: 'Global and tenant roles', src: 'assets/1777e7874bc12726c191fffd08f94c44.jpg', alt: 'Roles list showing each role with its scope, permission count and the user groups that use it', caption: 'Roles are named bundles of permissions. Global roles are reusable across tenants and managed by Kaizen, and tenant roles are local. The list shows scope, permission count and how many user groups use each role.' },
+    { title: 'Create a role', sub: 'Choose the scope first', src: 'assets/eab38086f9c4a5edcf923f3f0afffe6a.jpg', alt: 'Create a role step one with a warning that scope is permanent and a choice between Global and Tenant', caption: 'Scope is chosen first, before any other detail, with a clear warning that it is permanent: to move a role between global and tenant it has to be recreated. Continue stays disabled until a choice is made.' },
+    { title: 'Edit user group', sub: 'Entities, roles and members', src: 'assets/2ca8c9663ed7c6657236bfcf37b87c55.jpg', alt: 'Edit user group page with entities, the roles in the group and available roles', caption: 'A user group applies to chosen legal entities and carries one or more roles; every user in it inherits all of them. Membership is not edited here. It is changed on the user record, so there is one place to do it.' },
+    { title: 'Audit log', sub: 'Every change, searchable', src: 'assets/d549680a5811eca3a0cb8868714d1433.jpg', alt: 'Audit log table showing action, time, entity, tenant and who made each change', caption: 'Every create, edit and delete across users, roles and user groups is recorded and can be searched by actor or entity, and filtered by tenant, entity type and time.' },
+    { title: 'Audit entry', sub: 'Before and after', src: 'assets/429e6bbd156aa4ac4d6ebae296f372e2.jpg', alt: 'Audit entry detail showing the field, its value before and its value after, with removed values in red and added values in green', caption: 'Opening an entry shows the actor, tenant and time, then each field that changed with its value before and after, colour-coded so a reviewer can see at a glance what was added or removed.' }
+  ];
+  const MODEL = {
+    A: [
+      { who: 'Internal Kaizen user', what: 'Client admins build and edit their own user groups. Switch to the client user to preview their experience.' },
+      { who: 'Partner user', what: 'As a partner administrator you can build user groups for the clients you act for, from the roles they have available. Kaizen-managed user groups stay read-only.' },
+      { who: 'Client user', what: 'As a client admin you can build and edit your own user groups from available roles. Kaizen-managed groups stay read-only.' }
+    ],
+    B: [
+      { who: 'Internal Kaizen user', what: 'Clients assign pre-built user groups only and request new combinations. Kaizen configures the groups for each client.' },
+      { who: 'Partner user', what: 'You can assign the user groups Kaizen has configured for this client, but new combinations need a change request.' },
+      { who: 'Client user', what: 'You can assign the user groups Kaizen has configured for you. Roles in those groups are changed by asking Kaizen, and the operations team makes the change.' }
+    ]
+  };
+  const DECISIONS = [
+    { title: 'Record every change with a before and after', body: 'Reviewers can search by actor or entity and open any entry to see exactly which fields changed and how, so the audit log answers the question an auditor will ask rather than just proving something happened.' },
+    { title: 'One area, three audiences', body: 'Internal staff, partners and clients use the same screens with different powers. Kaizen-managed groups are read-only for clients and partners, with a request-a-change route to Kaizen instead of a dead end.' },
+    { title: 'Keep each task in one place', body: 'User groups define what a group grants, and users define who is in it. Membership is changed only on the user record, and the group page says so, which avoids two screens that can disagree.' }
+  ];
+
+  const STAGES = ['Discover', 'Research', 'Define', 'Design'];
+  const stage = this.state.stage || 0;
+  const path = this.state.path || 'A';
+  const idx = this.state.idx || 0;
+  const open = this.state.open === undefined ? 0 : this.state.open;
+
+  return {
+    contactOpen: !!this.state.contactOpen,
+    contactExpanded: this.state.contactOpen ? 'true' : 'false',
+    toggleContact: () => this.setState({ contactOpen: !this.state.contactOpen, copied: false, copyFailed: false }),
+    closeContact: () => this.setState({ contactOpen: false, copied: false, copyFailed: false }),
+    copyLabel: this.state.copied ? 'Email copied' : (this.state.copyFailed ? 'Email (copying is not available here, select the address)' : 'Email'),
+    copyEmail: () => {
+      const ok = () => this.setState({ copied: true, copyFailed: false });
+      const fail = () => this.setState({ copyFailed: true, copied: false });
+      try { navigator.clipboard.writeText('shirley_lau@hotmail.co.uk').then(ok, fail); } catch (e) { fail(); }
+    },
+    bg: dark ? '#15171C' : '#F6F6F5',
+    ink: dark ? '#E8E9EB' : '#2A2E37',
+    muted: dark ? '#A2A8B3' : '#5C6370',
+    line: dark ? '#2D3139' : '#E1E2E4',
+    panel: dark ? '#1C1F26' : '#EDEDEC',
+    card: dark ? '#21252D' : '#FFFFFF',
+    bar: dark ? '#3D4350' : '#D2D4D8',
+    accent: this.props.accent ?? '#F3D96B',
+
+    screens: SCREENS.map((s, i) => ({
+      title: s.title,
+      sub: s.sub,
+      pressed: i === idx ? 'true' : 'false',
+      border: i === idx ? 'var(--ink)' : 'var(--line)',
+      bg: i === idx ? 'var(--card)' : 'transparent',
+      stripe: i === idx ? 'inset 4px 0 0 var(--accent)' : 'none',
+      pick: () => this.setState({ idx: i })
+    })),
+    cur: SCREENS[Math.min(idx, SCREENS.length - 1)],
+
+    showA: () => this.setState({ path: 'A' }),
+    showB: () => this.setState({ path: 'B' }),
+    aPressed: path === 'A' ? 'true' : 'false',
+    bPressed: path === 'B' ? 'true' : 'false',
+    aBg: path === 'A' ? 'var(--ink)' : 'transparent',
+    aFg: path === 'A' ? 'var(--bg)' : 'var(--ink)',
+    bBg: path === 'B' ? 'var(--ink)' : 'transparent',
+    bFg: path === 'B' ? 'var(--bg)' : 'var(--ink)',
+    viewers: MODEL[path],
+
+    stages: STAGES.map((label, i) => ({
+      label: label,
+      n: String(i + 1),
+      pressed: i === stage ? 'true' : 'false',
+      bg: i === stage ? 'var(--ink)' : 'transparent',
+      fg: i === stage ? 'var(--bg)' : 'var(--ink)',
+      dotBg: 'var(--accent)',
+      pick: () => this.setState({ stage: i })
+    })),
+    s1: stage === 0, s2: stage === 1, s3: stage === 2, s4: stage === 3,
+
+    decisions: DECISIONS.map((d, i) => ({
+      title: d.title,
+      body: d.body,
+      open: open === i,
+      expanded: open === i ? 'true' : 'false',
+      sign: open === i ? '−' : '+',
+      toggle: () => this.setState({ open: open === i ? -1 : i })
+    }))
+  };
+}
+}
+</script>
+</body>
+</html>
