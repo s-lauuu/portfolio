@@ -67,7 +67,7 @@ button{font-family:inherit}
 <figure style="margin: 0">
 <div style="padding: 14px 0 14px 14px; background: #23262E; border-radius: 22px 0 0 22px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2)">
 <div style="aspect-ratio: 16 / 8.5; overflow: hidden; border-radius: 8px 0 0 8px; background: #FFFFFF">
-<img src="assets/ce84812019b495c9f7c0c974f8976ab6.jpg" alt="A close-up of the Completeness Controls client view: filters and a flow diagram of compared records into five outcomes, shown on a monitor that continues off the edge of the page" style="display: block; width: 130%; max-width: none; height: auto; margin-left: -22%; object-fit: cover; object-position: 50% 100%">
+<img src="assets/e17c6349131a4719bfbe0244258cc00d.jpg" alt="A close-up of the Completeness Controls client view: filters and a flow diagram of compared records into five outcomes, shown on a monitor that continues off the edge of the page" style="display: block; width: 130%; max-width: none; height: auto; margin-left: -22%; object-fit: cover; object-position: 50% 100%">
 </div>
 </div>
 </figure>
@@ -166,6 +166,22 @@ button{font-family:inherit}
 </div>
 </sc-if>
 
+<!-- DESIGN -->
+<sc-if value="{{r3}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 4 1 300px; min-width: 0; max-width: 420px">
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 650; font-size: 26px; letter-spacing: -0.02em">Designing with the business</h3>
+<p style="margin: 0 0 14px; color: var(--muted)">Collaborated closely with Product, Regulatory SMEs, Data Analysts and Engineering to ensure designs matchs business requirements as well as user needs.<br><br>The image shows an old version of the design which was before collaborating with Data Analysts and Product team to realise the core focus was in the wrong direction in particular for the wrong persona.</p>
+
+</div>
+<div style="flex: 7 1 520px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
+<figure style="flex: 1 1 100%; min-width: 0; margin: 0">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden"><img src="assets/3c608e3c9990fb85990ab8a27c27a667.jpg" alt="Worklist dashboard for a BDQ analyst: an eight-week completion trend, a list of clients needing attention with a named next action each, a questionnaire inbox and how long responses have been outstanding" style="display: block; width: 100%; height: auto"></div>
+<figcaption style="margin: 12px 0 0; max-width: 760px; font-size: 14px; color: var(--muted)">Old version of the dashboard design for a BDQ analyst: a worklist that answers “what do I do today”. It has an eight-week completion trend, a queue of clients needing attention with a named next action for each, response ageing beside it, and the rule family mix by stage.</figcaption>
+</figure>
+
+</div>
+</sc-if>
+
 </div>
 </section>
 
@@ -252,19 +268,20 @@ renderVals() {
     client: {
       line: 'Bank reporting teams use this to understand outcomes and act on them.',
       items: [
-        { title: 'Overview', sub: 'Every record ends in one outcome', src: 'assets/ce84812019b495c9f7c0c974f8976ab6.jpg', alt: 'Client overview: filters, a flow diagram of 161,759 compared records into five outcomes, a match-rate trend and an outcome mix by report', caption: 'Records compared, fully matched, needing attention and unable to determine sit in the header. The flow diagram shows every compared record ending in exactly one outcome, and the ribbon thickness is that outcome’s share. Select a ribbon to drill in.' },
-        { title: 'Outcome explorer', sub: 'From an outcome to the rule behind it', src: 'assets/d29c2522331a8525538df7b29aff38cf.jpg', alt: 'Outcome explorer with an under-reported outcome open and the determination chain for rule ELG-114 on the right', caption: 'Pick an outcome, open the sub-metric where the records sit, then choose the rule that produced it. The determination chain lists each step evaluated, marks the flagged step (here a lapsed LEI) and ends with the terminal outcome.' },
-        { title: 'Record detail', sub: 'Determination in plain language', src: 'assets/71d7d61af3170f11bfa9b13dda229dea.jpg', alt: 'Decision table with a record open, showing numbered determination steps explained in plain language', caption: 'Open any record to read its determination step by step in plain language, with the rule version and source behind each step. Tabs for lineage, eligibility and cases sit alongside, and the actions are at the foot: create a case, or suppress or exclude.' },
-        { title: 'Suppress or exclude', sub: 'Accountable, reviewed actions', src: 'assets/6b46d6e8eb0f207a95e46640593fb5ac.jpg', alt: 'Suppress or exclude panel with suppression levels, timing, reason and a live preview of the effect on outcome counts', caption: 'Every suppression is recorded with its level, conditions, duration and reason, and needs a second approver. The right-hand panel shows the effect on every outcome count before anything is sent for approval.' },
-        { title: 'Implementation tracker', sub: 'Who owns the next step', src: 'assets/4ddfe2f7d66618c1d435b544a393d211.jpg', alt: 'Implementation tracker showing phases, steps, owners and blocked items', caption: 'Shows which implementation steps belong to Kaizen and which need the client, what is blocked and why, and what is waiting on the reader. Both sides read the same record.' }
+        { title: 'Overview', sub: 'Every record ends in one outcome', src: 'assets/e17c6349131a4719bfbe0244258cc00d.jpg', alt: 'Client overview: filters across the top and a flow diagram of source records into outcomes and on to the reported dataset, with headline counts for records compared, fully matched, needing attention and unable to determine', caption: 'Records compared, fully matched, needing attention and unable to determine sit in the header. A flow diagram follows every compared record from the source data to its outcome and on to the reported dataset, and the ribbon thickness is that outcome’s share. Filters run across the top, and Details opens the records behind an outcome.' },
+        { title: 'Outcome explorer', sub: 'From an outcome to the rule behind it', src: 'assets/eacfb71ac28990c7b38ec3486ee5dda0.jpg', alt: 'Outcome explorer with an under-reported outcome open, its sub-metrics by regime and the determination chain for the selected rule on the right', caption: 'Pick an outcome, open the sub-metric where the records sit, then choose the rule that produced it. The determination chain lists each step evaluated, marks the step that failed and ends with the terminal outcome. Group the same records by regime, counterparty or submission date.' },
+        { title: 'Record detail', sub: 'Determination in plain language', src: 'assets/0d634ddfebb5fac4d9ce239ebae82cbc.jpg', alt: 'Decision table with a record open in a side panel, showing a plain-language summary and numbered determination steps', caption: 'Open any record to read its determination step by step in plain language, with a summary at the top and the rule behind each step. Tabs for lineage, eligibility and cases sit alongside, and the actions are at the foot: create a case, or suppress or exclude.' },
+        { title: 'Suppress or exclude', sub: 'Accountable, reviewed actions', src: 'assets/eb355c99c4a50574f89beab3d57ac120.jpg', alt: 'Suppress or exclude panel with suppression levels, conditions, timing and reason, and a live preview of the effect on outcome counts', caption: 'Every suppression is recorded with its level, conditions, duration and reason, and is sent for approval before it takes effect. The right-hand panel shows the effect on every outcome count before anything is sent.' },
+        { title: 'Cases', sub: 'The work behind an outcome', src: 'assets/c010ac9a4b99eb662422624bc35da22e.jpg', alt: 'Cases screen with a list of cases and one case open, showing the counts of records in its population and the records inside it', caption: 'Cases group the records that share a cause. Each case shows the population behind it, with counts for records reviewed, suppressed, excluded and still unresolved, the records inside it, and a link through to the decision table.' },
+        { title: 'Implementation tracker', sub: 'Who owns the next step', src: 'assets/ac7ada54af71b8dae8eb9dc8b0c4d9e9.jpg', alt: 'Implementation tracker showing phases, steps, owners and blocked items', caption: 'Shows which implementation steps belong to Kaizen and which need the client, what is blocked and why, and what is waiting on the reader. Both sides read the same record.' }
       ]
     },
     internal: {
       line: 'Kaizen data analysts use this to bring in files, map fields and keep reconciliations running.',
       items: [
-        { title: 'Overview', sub: 'Every reconciliation at a glance', src: 'assets/ecbcd517c425e4afa45f8f57f4df1f9b.jpg', alt: 'Internal overview with a table of reconciliation statuses by client, regime and data analyst, and a decision table of records', caption: 'Analysts see every reconciliation by status, client, regime and owner, with a decision table of records to review underneath. Filters narrow both at once.' },
-        { title: 'Source mapping', sub: 'Which files feed which reconciliations', src: 'assets/29a124725904211618021fb4f9224fa1.jpg', alt: 'Source mapping map showing source files connected to the reconciliations that draw on them', caption: 'A map of source files and the reconciliations drawing on them. Field mappings are held on the source file, so a change applies to every reconciliation that uses it.' },
-        { title: 'Canonical mapping', sub: 'AI proposes, a person confirms', src: 'assets/68b10cc6e0d5b480ee93a33b0a9fb599.jpg', alt: 'Canonical field mapping table with status, source field, mapping type and AI confidence', caption: 'The left side is Kaizen’s re-created canonical model and the right side is the client’s submission. A mapping stays AI pending until a Kaizener confirms it, and confidence is shown beside each proposal.' }
+        { title: 'Overview', sub: 'Every reconciliation at a glance', src: 'assets/a83b2b251ede4c3be4be8ab25c20fd83.jpg', alt: 'Internal overview with a table of reconciliation statuses by client, regime and data analyst, and a decision table of records', caption: 'Analysts see every reconciliation by status, client, regime and owner, with a decision table of records to review underneath. Filters narrow both at once.' },
+        { title: 'Source mapping', sub: 'Which files feed which reconciliations', src: 'assets/a6309d655777ba182cc5ed1b326bc886.jpg', alt: 'Source mapping map showing source files connected to the reconciliations that draw on them', caption: 'A map of source files and the reconciliations drawing on them. Field mappings are held on the source file, so a change applies to every reconciliation that uses it.' },
+        { title: 'Canonical mapping', sub: 'AI proposes, a person confirms', src: 'assets/126837f0ebd98ecfc720b166ac8a426e.jpg', alt: 'Canonical field mapping table with status, source field, mapping type and AI confidence', caption: 'The left side is Kaizen’s re-created canonical model and the right side is the client’s submission. A mapping stays AI pending until a Kaizener confirms it, and confidence is shown beside each proposal.' }
       ]
     }
   };
@@ -279,7 +296,7 @@ renderVals() {
   const idx = Math.min(this.state['idx_' + view] || 0, group.items.length - 1);
   const cur = group.items[idx];
   const open = this.state.open === undefined ? 0 : this.state.open;
-  const RTABS = ['Competitor analysis', 'Wireframes'];
+  const RTABS = ['Competitor analysis', 'Wireframes', 'Design'];
   const rstage = this.state.rstage || 0;
   const WSLIDES = [
     { src: 'assets/46fd64f2da819261efe50cbb19d8cfac.jpg', alt: 'Wireframe of the completion tracker: a left menu, filters for entity, regime, reporting period and status, four count cards, implementation progress by regime, a needs attention list and rule changes affecting eligibility, with four numbered annotations', caption: 'Completion tracker. Four parts: (1) entity, regime and period filters, saved as views; (2) status per regime, drilling to the decision table; (3) top failing rules, drilling to the outcome explorer; (4) eligibility changes surfaced when rules change.' },
@@ -346,7 +363,7 @@ renderVals() {
       fg: i === rstage ? 'var(--bg)' : 'var(--ink)',
       pick: () => this.setState({ rstage: i })
     })),
-    r1: rstage === 0, r2: rstage === 1,
+    r1: rstage === 0, r2: rstage === 1, r3: rstage === 2,
 
     decisions: DECISIONS.map((d, i) => ({
       title: d.title,
